@@ -1081,10 +1081,31 @@ function calc(d){let profit=n(d.sell)-n(d.buy),tax=profit*(d.type==='Eagle'?.40:
 function persistMachines(){machines=machines.map(calc);localStorage.setItem(MACHINE_KEY,JSON.stringify(machines));scheduleFirebasePush();}
 window.switchPage=function(which){['dashboard','machines','egypt','equipment','finance','trade','shipping','profitability'].forEach(id=>{const page=document.getElementById(id);if(page)page.classList.toggle('hidden',id!==which);const nav=document.getElementById('nav'+id.charAt(0).toUpperCase()+id.slice(1));if(nav)nav.classList.toggle('active',id===which);});if(which==='dashboard'){renderCompanyDashboard();renderBackupModuleCounts();}if(['equipment','finance','trade','shipping','profitability'].includes(which))renderERP();if(which==='profitability')renderMachineProfitability();window.scrollTo({top:0,behavior:'smooth'});};
 let ehFilterInitialized=false;
-function saveMachine(){let d={month:month.value,name:name.value.trim(),type:type.value,buy:n(buy.value),sell:n(sell.value),status:machineStatus.value};if(!d.month||!d.name||buy.value===''||sell.value===''){alert('Please complete the month, equipment name, purchase cost, and selling price.');return;}if(editing>=0){machines[editing]=d;editing=-1;machineMsg.textContent='Equipment record updated successfully.';}else{machines.push(d);machineMsg.textContent='Equipment record added successfully.';}persistMachines();if(document.getElementById('filterMonth'))document.getElementById('filterMonth').value=d.month;ehFilterInitialized=true;resetMachineForm();renderMachines();}
-function resetMachineForm(){const now=new Date();month.value=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');name.value='';buy.value='';sell.value='';type.value='Eagle';machineStatus.value='Purchased';document.getElementById('saveMachineBtn').textContent='＋ Add Equipment';document.getElementById('cancelMachineBtn').classList.add('hidden');}
+function saveMachine(){
+ const mEl=document.getElementById('month'),nEl=document.getElementById('name'),tEl=document.getElementById('type'),bEl=document.getElementById('buy'),sEl=document.getElementById('sell'),stEl=document.getElementById('machineStatus'),msgEl=document.getElementById('machineMsg');
+ let d={month:mEl.value,name:nEl.value.trim(),type:tEl.value,buy:n(bEl.value),sell:n(sEl.value),status:stEl.value};
+ if(!d.month||!d.name||bEl.value===''||sEl.value===''){alert('Please complete the month, equipment name, purchase cost, and selling price.');return;}
+ if(editing>=0){machines[editing]=d;editing=-1;if(msgEl)msgEl.textContent='Equipment record updated successfully.';}else{machines.push(d);if(msgEl)msgEl.textContent='Equipment record added successfully.';}
+ persistMachines();if(document.getElementById('filterMonth'))document.getElementById('filterMonth').value=d.month;ehFilterInitialized=true;resetMachineForm();renderMachines();
+}
+function resetMachineForm(){
+ const now=new Date();
+ document.getElementById('month').value=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');
+ document.getElementById('name').value='';document.getElementById('buy').value='';document.getElementById('sell').value='';
+ document.getElementById('type').value='Eagle';document.getElementById('machineStatus').value='Purchased';
+ document.getElementById('saveMachineBtn').textContent='＋ Add Equipment';
+ document.getElementById('cancelMachineBtn').classList.add('hidden');
+}
 function cancelMachine(){editing=-1;resetMachineForm();}
-function editMachine(i){let d=machines[i];editing=i;month.value=d.month;name.value=d.name;type.value=d.type;buy.value=d.buy;sell.value=d.sell;machineStatus.value=d.status|| (n(d.sell)>0?'Sold':'Purchased');document.getElementById('saveMachineBtn').textContent='Save Changes';document.getElementById('cancelMachineBtn').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});}
+function editMachine(i){
+ let d=machines[i];editing=i;
+ document.getElementById('month').value=d.month;document.getElementById('name').value=d.name;
+ document.getElementById('type').value=d.type;document.getElementById('buy').value=d.buy;
+ document.getElementById('sell').value=d.sell;document.getElementById('machineStatus').value=d.status||(n(d.sell)>0?'Sold':'Purchased');
+ document.getElementById('saveMachineBtn').textContent='Save Changes';
+ document.getElementById('cancelMachineBtn').classList.remove('hidden');
+ window.scrollTo({top:0,behavior:'smooth'});
+}
 function deleteMachine(i){if(confirm('Delete this equipment record?')){machines.splice(i,1);if(editing===i)cancelMachine();else if(editing>i)editing--;persistMachines();renderMachines();}}
 function selectMachineMonth(m){const el=document.getElementById('filterMonth');if(el)el.value=m;ehFilterInitialized=true;renderMachines();}
 function showAllMachines(){if(document.getElementById('filterMonth'))document.getElementById('filterMonth').value='';if(document.getElementById('filterType'))document.getElementById('filterType').value='';if(document.getElementById('filterStatus'))document.getElementById('filterStatus').value='';if(document.getElementById('searchMachine'))document.getElementById('searchMachine').value='';ehFilterInitialized=true;renderMachines();}
