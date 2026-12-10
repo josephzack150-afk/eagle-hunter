@@ -117,6 +117,125 @@ header h1{position:relative;z-index:1;color:#fff !important;font-size:clamp(25px
 .machine-action-buttons{display:inline-flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:5px!important;white-space:nowrap!important}
 .machine-action-buttons button{margin:0!important;flex:0 0 auto!important}
 
+
+/* === Upgraded Expenses Section === */
+#expenses .exp-form-card{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px 14px;margin:10px 0 14px}
+#expenses .exp-presets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;align-items:center}
+#expenses .exp-presets-label{font-size:11px;font-weight:700;color:#526478;margin-inline-end:4px}
+#expenses .exp-preset-btn{background:#fff;border:1px solid #cfd9e4;color:#243b53;border-radius:16px;padding:4px 10px;font-size:11px;font-weight:600;cursor:pointer;transition:.15s}
+#expenses .exp-preset-btn:hover,#expenses .exp-preset-btn.active{background:#173b60;border-color:#173b60;color:#fff}
+#expenses .exp-form-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;align-items:end}
+@media(max-width:960px){#expenses .exp-form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){#expenses .exp-form-grid{grid-template-columns:1fr}}
+#expenses .exp-month-pills{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+#expenses .exp-pill{background:#eef3f8;border:1px solid #d5e0ec;color:#274463;border-radius:16px;padding:4px 11px;font-size:11px;font-weight:600;cursor:pointer}
+#expenses .exp-pill.active{background:#173b60;border-color:#173b60;color:#fff}
+#expenses .exp-delta{display:block;font-size:11px;font-weight:600;margin-top:3px}
+#expenses .exp-delta.up{color:#c0392b}
+#expenses .exp-delta.down{color:#1f7a4c}
+#expenses .exp-delta.flat{color:#64748b}
+#expenses .exp-method-badge{display:inline-block;background:#eef6ff;border:1px solid #cde2fb;color:#174f91;border-radius:12px;padding:2px 8px;font-size:11px;font-weight:600;white-space:nowrap}
+#expenses .exp-analytics-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px;align-items:start}
+@media(max-width:900px){#expenses .exp-analytics-grid{grid-template-columns:1fr}}
+#expenses .exp-cat-row{margin-bottom:9px}
+#expenses .exp-cat-top{display:flex;justify-content:space-between;gap:8px;font-size:12px;margin-bottom:4px}
+#expenses .exp-cat-bar{height:7px;background:#edf2f7;border-radius:6px;overflow:hidden}
+#expenses .exp-cat-fill{height:100%;background:#d46b4c;border-radius:6px}
+
+
+/* === Excel-style Expenses Sheet === */
+#expenses .exp-col-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:#f8fafc;border:1px solid #dce5ef;border-radius:10px;padding:10px 12px;margin:10px 0}
+#expenses .exp-col-add{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+#expenses .exp-col-add input{min-width:210px;height:34px;padding:5px 10px;font-size:13px}
+#expenses .exp-sheet-wrap{direction:rtl;overflow-x:auto;border:1px solid #cbd5e1;border-radius:8px;background:#fff;margin-top:8px}
+#expenses .exp-sheet{direction:rtl;width:100%;border-collapse:collapse;min-width:1120px;font-size:12px}
+#expenses .exp-sheet th,#expenses .exp-sheet td{border:1px solid #cbd5e1;padding:5px 6px;text-align:center;vertical-align:middle}
+#expenses .exp-sheet thead th{background:#e9f0f7;color:#173b60;font-weight:700;white-space:nowrap;position:sticky;top:0;z-index:2}
+#expenses .exp-sheet th.sticky-col,#expenses .exp-sheet td.sticky-col{position:sticky;right:0;background:#f8fafc;z-index:1;min-width:128px}
+#expenses .exp-sheet thead th.sticky-col{background:#dde7f2;z-index:3}
+#expenses .exp-sheet tr.exp-new-row td{background:#f0fdf4}
+#expenses .exp-sheet tr.exp-new-row td.sticky-col{background:#dcfce7}
+#expenses .exp-sheet tbody tr:hover td{background:#f8fbff}
+#expenses .exp-sheet tbody tr.exp-new-row:hover td{background:#ecfdf5}
+#expenses .exp-sheet input.cell-num{width:84px;min-width:74px;padding:4px 5px;border:1px solid #d5dfe9;border-radius:4px;text-align:center;font-size:12px;background:#fff;font-weight:600;color:#1e293b}
+#expenses .exp-sheet input.cell-num:focus{outline:none;border-color:#175ea8;background:#eff6ff}
+#expenses .exp-sheet input.cell-num.has-val{background:#fffbeb;border-color:#e5b94c;color:#111827}
+#expenses .exp-sheet input.cell-date{width:122px;padding:4px 5px;border:1px solid #cbd5e1;border-radius:4px;font-size:11px}
+#expenses .exp-sheet select.cell-method{width:106px;padding:4px 4px;border:1px solid #cbd5e1;border-radius:4px;font-size:11px;background:#fff}
+#expenses .exp-sheet input.cell-note{width:130px;padding:4px 6px;border:1px solid #cbd5e1;border-radius:4px;font-size:11px}
+#expenses .exp-sheet tfoot th{background:#eef3f8;color:#173b60;font-weight:700;white-space:nowrap;padding:7px 6px}
+#expenses .exp-col-del{background:none;border:none;color:#94a3b8;cursor:pointer;font-size:12px;padding:0 3px;margin-inline-start:3px;line-height:1}
+#expenses .exp-col-del:hover{color:#dc2626}
+#expenses .exp-row-total{font-weight:700;color:#173b60;background:#f8fafc;white-space:nowrap}
+
+
+#expenses .exp-sheet select.cell-payer{width:96px;padding:4px 5px;border:1px solid #cbd5e1;border-radius:4px;font-size:11px;background:#fff;font-weight:700;color:#173b60;text-align:center}
+#expenses .exp-payer-strip{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 10px;align-items:center}
+#expenses .exp-payer-chip{background:#f0f7ff;border:1px solid #bfdbfe;color:#1e3a8a;border-radius:8px;padding:6px 11px;font-size:12px;display:flex;align-items:center;gap:6px;cursor:pointer}
+#expenses .exp-payer-chip:hover,#expenses .exp-payer-chip.active{background:#173b60;border-color:#173b60;color:#fff}
+
+
+#expenses .exp-sheet tr.exp-row-eagle td{background:#eff6ff}
+#expenses .exp-sheet tr.exp-row-eagle td.sticky-col{background:#dbeafe}
+#expenses .exp-sheet tr.exp-row-eagle:hover td{background:#e0f2fe}
+#expenses .exp-sheet tr.exp-row-eagle select.cell-payer{border-color:#60a5fa;color:#1d4ed8;background:#fff}
+#expenses .exp-sheet tr.exp-row-heavy td{background:#fffbeb}
+#expenses .exp-sheet tr.exp-row-heavy td.sticky-col{background:#fef3c7}
+#expenses .exp-sheet tr.exp-row-heavy:hover td{background:#fef9c3}
+#expenses .exp-sheet tr.exp-row-heavy select.cell-payer{border-color:#f59e0b;color:#92400e;background:#fff}
+#expenses .exp-sheet tr.exp-new-row.is-editing td{background:#fff7ed}
+#expenses .exp-sheet tr.exp-new-row.is-editing td.sticky-col{background:#ffedd5}
+#expenses .exp-payer-chip.eagle{background:#eff6ff;border-color:#93c5fd;color:#1d4ed8}
+#expenses .exp-payer-chip.heavy{background:#fffbeb;border-color:#fcd34d;color:#92400e}
+#expenses .exp-payer-chip.active{background:#173b60!important;border-color:#173b60!important;color:#fff!important}
+#expenses .exp-row-actions{display:flex;gap:4px;align-items:center;justify-content:center;white-space:nowrap}
+
+
+#expenses .exp-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}
+@media(max-width:850px){#expenses .exp-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#expenses .exp-cell-box{display:flex;flex-direction:column;gap:3px;align-items:center}
+#expenses .exp-cell-payer{width:84px;padding:2px 3px;border:1px solid #cbd5e1;border-radius:4px;font-size:10px;font-weight:700;text-align:center;background:#fff;color:#475569;cursor:pointer}
+#expenses .exp-cell-payer.is-eagle{background:#dbeafe;border-color:#60a5fa;color:#1d4ed8}
+#expenses .exp-cell-payer.is-heavy{background:#fef3c7;border-color:#f59e0b;color:#92400e}
+#expenses .exp-sheet td.cell-eagle{background:#eff6ff!important}
+#expenses .exp-sheet td.cell-heavy{background:#fffbeb!important}
+
+
+#expenses .exp-cell-payer.is-both{background:#f3e8ff;border-color:#a855f7;color:#6b21a8}
+#expenses .exp-sheet td.cell-both{background:#faf5ff!important}
+#expenses .exp-split-box{display:flex;flex-direction:column;gap:2px;width:88px}
+#expenses .exp-split-row{display:flex;align-items:center;gap:3px;font-size:10px;font-weight:700}
+#expenses .exp-split-row span{width:14px;text-align:center;border-radius:3px;padding:1px 0}
+#expenses .exp-split-row span.e-lbl{background:#dbeafe;color:#1d4ed8}
+#expenses .exp-split-row span.h-lbl{background:#fef3c7;color:#92400e}
+#expenses .exp-split-row input{width:68px;padding:2px 4px;border:1px solid #cbd5e1;border-radius:4px;font-size:11px;text-align:center;font-weight:700;background:#fff}
+
+
+#expenses .exp-sheet th.sticky-col,#expenses .exp-sheet td.sticky-col{box-shadow:-3px 0 6px rgba(15,23,42,.07)}
+#expenses .exp-sheet th:last-child,#expenses .exp-sheet td:last-child{min-width:96px;padding:5px 8px}
+
+
+/* === Ultra-Compact Expenses Table (Fit All Columns on Screen) === */
+#expenses .exp-sheet{min-width:0!important;width:100%!important;font-size:10.5px!important}
+#expenses .exp-sheet th,#expenses .exp-sheet td{padding:3px 2px!important}
+#expenses .exp-sheet thead th{font-size:10px!important;line-height:1.15!important;white-space:normal!important;padding:5px 2px!important;max-width:66px}
+#expenses .exp-sheet th.sticky-col,#expenses .exp-sheet td.sticky-col{min-width:108px!important;max-width:114px!important}
+#expenses .exp-sheet input.cell-date{width:104px!important;padding:2px 3px!important;font-size:10px!important}
+#expenses .exp-sheet input.cell-num{width:54px!important;min-width:48px!important;padding:2px 3px!important;font-size:11px!important}
+#expenses .exp-cell-payer{width:54px!important;padding:1px 2px!important;font-size:9px!important}
+#expenses .exp-split-box{width:58px!important}
+#expenses .exp-split-row input{width:42px!important;padding:1px 2px!important;font-size:10px!important}
+#expenses .exp-sheet input.cell-note{width:68px!important;padding:2px 3px!important;font-size:10px!important}
+#expenses .exp-row-total{font-size:10px!important;padding:3px!important;min-width:60px}
+#expenses .exp-sheet th:last-child,#expenses .exp-sheet td:last-child{min-width:64px!important;padding:3px!important}
+#expenses .exp-sheet tfoot th{font-size:9.5px!important;padding:5px 2px!important}
+
+
+#expenses .exp-year-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}
+#expenses .exp-year-pill{background:#eef2ff;border:1px solid #c7d2fe;color:#1e3a8a;border-radius:16px;padding:4px 12px;font-size:11px;font-weight:700;cursor:pointer}
+#expenses .exp-year-pill.active{background:#1e3a8a;border-color:#1e3a8a;color:#fff}
+#expenses .exp-sheet th:last-child,#expenses .exp-sheet td:last-child{min-width:74px!important;padding:4px 5px!important}
+
 </style>
 
 <style id="professional-upgrade">
@@ -636,7 +755,7 @@ button.equipment-delete-icon{width:23px!important;min-width:23px!important;heigh
 #egypt #mDate::-webkit-calendar-picker-indicator{opacity:1; cursor:pointer; padding:3px; display:block}
 </style>
 <style id="clean-dashboard-layout">
-#dashboard .dash-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#dashboard .dash-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 #dashboard .dash-group{background:#f8fbfd;border:1px solid #d7e2ea;border-radius:12px;padding:12px;border-top:4px solid #174f91}
 #dashboard .dash-group.eh{border-top-color:#176b40;background:linear-gradient(180deg,#f4fbf7,#ffffff)}
 #dashboard .dash-group.eg{border-top-color:#a85d12;background:linear-gradient(180deg,#fffaf2,#ffffff)}
@@ -766,7 +885,7 @@ nav.tabs button:hover{filter:brightness(.96)!important;transform:translateY(-1px
 @media(max-width:1000px){#machines > .panel:first-child .grid{grid-template-columns:repeat(3,minmax(0,1fr));}}
 @media(max-width:600px){#machines > .panel:first-child .grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
 </style>
-<nav class="tabs"><button id="navDashboard" class="active" onclick="switchPage('dashboard')">📊 Dashboard</button><button id="navMachines" onclick="switchPage('machines')">Eagle & Heavy</button><button id="navEgypt" onclick="switchPage('egypt')">Egypt Operations</button><button id="navInvoices" onclick="switchPage('invoices')">🧾 Invoices</button></nav>
+<nav class="tabs"><button id="navDashboard" class="active" onclick="switchPage('dashboard')">📊 Dashboard</button><button id="navMachines" onclick="switchPage('machines')">Eagle & Heavy</button><button id="navEgypt" onclick="switchPage('egypt')">Egypt</button><button id="navExpenses" onclick="switchPage('expenses')">Expenses</button><button id="navInvoices" onclick="switchPage('invoices')">🧾 Invoices</button></nav>
 <div class="panel" id="globalBackupBar" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:10px 14px;margin:8px 0 12px;border:1px solid #b8d8c8;background:linear-gradient(135deg,#f3fbf7,#ffffff)">
  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
   <strong style="color:#145b37;font-size:13px">🛡️ المزامنة والنسخ الاحتياطي:</strong>
@@ -840,10 +959,9 @@ nav.tabs button:hover{filter:brightness(.96)!important;transform:translateY(-1px
    </div>
    <button type="button" onclick="renderAnalytics()">↻ تحديث الرسوم</button>
   </div>
-  <div class="analytics-grid three-col">
+  <div class="analytics-grid">
    <div class="chart-card"><h3>Eagle &amp; Heavy — Sales vs Net Profit</h3><div class="chart-sub">USD • آخر 6 شهور مسجلة</div><div id="chartSalesProfit" class="chart-area"></div></div>
-   <div class="chart-card"><h3>Egypt Operations — Sales vs Cost</h3><div class="chart-sub">USD • مبيعات وتكاليف المعدات في مصر</div><div id="chartEgypt" class="chart-area"></div></div>
-   <div class="chart-card"><h3>Corporate Expenses by Category</h3><div class="chart-sub">EGP • توزيع المصروفات الإدارية</div><div id="chartExpenses" class="chart-area"></div></div>
+   <div class="chart-card"><h3>Egypt — Sales vs Cost</h3><div class="chart-sub">USD • مبيعات وتكاليف المعدات في مصر</div><div id="chartEgypt" class="chart-area"></div></div>
   </div>
  </div>
 
@@ -851,52 +969,11 @@ nav.tabs button:hover{filter:brightness(.96)!important;transform:translateY(-1px
   <h2>📄 Monthly Reports (PDF)</h2>
   <div class="grid3" style="align-items:end">
    <div class="field"><label>Reporting Month</label><input type="month" id="pdfReportMonth"></div>
-   <div class="field"><label>Business Division</label><select id="pdfReportSection"><option value="all">All Divisions</option><option value="machines">Eagle &amp; Heavy</option><option value="egypt">Egypt Machines</option><option value="expenses">Corporate Expenses</option></select></div>
+   <div class="field"><label>Business Division</label><select id="pdfReportSection"><option value="all">All Divisions</option><option value="machines">Eagle &amp; Heavy</option><option value="egypt">Egypt</option></select></div>
    <div class="field"><button type="button" class="good" style="width:100%;min-height:36px" onclick="exportMonthlyPDF()">📄 Generate PDF Report</button></div>
   </div>
  </div>
 
- <div class="panel" id="corporateExpensesPanel">
-  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px;border-bottom:1px solid #edf1f5;padding-bottom:8px">
-   <div>
-    <h2 style="margin:0;border:0;padding:0">🏢 Corporate Expenses (EGP)</h2>
-    <p class="note" style="margin:3px 0 0">تسجيل وتعديل وفلترة المصروفات الإدارية والعامة بالجنيه المصري.</p>
-   </div>
-   <div style="display:flex;gap:8px;flex-wrap:wrap">
-    <button type="button" onclick="exportExpensesCSV()">📥 Export Expenses CSV</button>
-    <button type="button" onclick="exportCompanyCSV()">📊 Export Company CSV</button>
-   </div>
-  </div>
-
-  <div class="exp-summary" id="bizExpSummary"></div>
-
-  <div class="grid" style="align-items:end">
-   <div class="field"><label>Date</label><input id="bizExpDate" type="date"></div>
-   <div class="field"><label>Expense Category</label><select id="bizExpCategory"><option>Office &amp; Administration</option><option>Salaries &amp; Wages</option><option>Rent</option><option>Utilities</option><option>Internet &amp; Telecommunications</option><option>Local Transportation</option><option>Travel &amp; Accommodation</option><option>Hospitality</option><option>Marketing &amp; Advertising</option><option>Bank Charges</option><option>Government Fees</option><option>Accounting &amp; Consulting</option><option>Maintenance &amp; Repairs</option><option>Office Supplies</option><option>Insurance</option><option>Other</option></select></div>
-   <div class="field"><label>Description (Optional)</label><input id="bizExpDesc" placeholder="تفاصيل المصروف (اختياري)"></div>
-   <div class="field"><label>Amount (EGP)</label><input id="bizExpAmount" type="number" min="0" step=".01" placeholder="0.00"></div>
-  </div>
-  <div class="actions">
-   <button type="button" class="good" id="saveBizExpBtn" onclick="addBusinessExpense()">＋ Record Expense</button>
-   <button type="button" class="gold hidden" id="cancelBizExpBtn" onclick="cancelEditBusinessExpense()">Cancel Edit</button>
-  </div>
-  <div id="bizExpMsg" class="status"></div>
-
-  <div class="exp-filters">
-   <div class="field"><label>Filter by Month</label><select id="bizExpFilterMonth" onchange="renderCompanyDashboard()"><option value="">All Months</option></select></div>
-   <div class="field"><label>Filter by Category</label><select id="bizExpFilterCat" onchange="renderCompanyDashboard()"><option value="">All Categories</option></select></div>
-   <div class="field"><label>Search Description</label><input id="bizExpSearch" placeholder="بحث في الوصف..." oninput="renderCompanyDashboard()"></div>
-   <div class="field"><button type="button" style="width:100%" onclick="resetBizExpFilters()">عرض الكل</button></div>
-  </div>
-
-  <div class="tablewrap">
-   <table>
-    <thead><tr><th>Date</th><th>Category</th><th>Description</th><th>Amount (EGP / Legacy)</th><th>Actions</th></tr></thead>
-    <tbody id="bizExpenseRows"></tbody>
-    <tfoot id="bizExpenseFoot"></tfoot>
-   </table>
-  </div>
- </div>
 </section>
 
 <section id="machines" class="hidden">
@@ -998,6 +1075,72 @@ nav.tabs button:hover{filter:brightness(.96)!important;transform:translateY(-1px
 <div class="panel eg-ledger"><h3>📋 MACHINE COSTS</h3><div class="tablewrap"><table id="egyptSixStageTable"><thead><tr><th>Date</th><th>Equipment</th><th>MACHINE COST</th><th>TRUCKING</th><th>DISMANTLING</th><th>DRAYAGE</th><th>OCEAN FREIGHT</th><th>CUSTOMS FEES</th><th>Other Egypt Expenses</th><th>Total Cost (USD)</th><th>Action</th></tr></thead><tbody id="egyptSixStageRows"></tbody><tfoot id="egyptSixStageTotals"></tfoot></table></div></div>
 <div class="panel eg-profit"><h3>📊 EQUIPMENT PROFITABILITY</h3><div class="tablewrap"><table id="egyptProfitTable"><thead><tr><th>Equipment</th><th>1. MACHINE COST</th><th>2. TRUCKING</th><th>3. DISMANTLING</th><th>4. DRAYAGE</th><th>5. OCEAN FREIGHT</th><th>6. CUSTOMS FEES</th><th>Other Egypt Expenses</th><th>Total Cost (USD / EGP)</th><th>Sale Proceeds (USD / EGP)</th><th>Profit / Loss (USD)</th><th>Profit Margin</th><th>Current Status</th></tr></thead><tbody id="egyptMachineRows"></tbody></table></div></div>
 <div class="panel eg-summary"><h3 style="text-align:center">EGYPT OPERATIONS SUMMARY — USA TO EGYPT (USD)</h3><div class="eg-summarycards" id="egOperations"></div></div><div class="panel"><h3>📄 Egypt Partner &amp; Operations Statement (PDF)</h3><div class="actions" style="align-items:center"><label for="egyptPdfMonth">Period:</label><select id="egyptPdfMonth" onchange="syncEgyptReportMonth()" aria-label="Select Egypt report period" style="min-width:210px;width:auto"><option value="ALL">All Months (كشف حساب شامل)</option></select><label for="egyptPdfPartner">Partner:</label><select id="egyptPdfPartner" aria-label="Select partner for statement" style="min-width:200px;width:auto"><option value="ALL">All Partners (الشركة بالكامل)</option><option value="الحاج مودي">Partner 1 — MODY</option><option value="EAGLE">Partner 2 — EAGLE</option></select><button class="good" onclick="exportEgyptStatementPDF()">📄 Generate Statement (PDF)</button></div></div><div class="eg-tools" style="grid-template-columns:1fr"><button onclick="exportEgyptExcel()">📊 Export Egypt Data (CSV)</button></div>
+</section>
+
+
+<section id="expenses" class="hidden">
+<div class="panel" id="corporateExpensesPanel">
+  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px;border-bottom:1px solid #edf1f5;padding-bottom:8px">
+   <div>
+    <h2 style="margin:0;border:0;padding:0">💼 Expenses (EGP)</h2>
+    <p class="note" style="margin:3px 0 0">شيت مصاريف بنظام الإكسيل — البنود جنب بعض مع تعديل مباشر وإضافة أي بند جديد.</p>
+   </div>
+   <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <button type="button" onclick="exportExpensesCSV()">📥 Export Excel (CSV)</button>
+    <button type="button" class="good" onclick="exportMonthlyPDF(document.getElementById('bizExpFilterMonth').value||'ALL','expenses')">📄 Export Expenses PDF</button>
+   </div>
+  </div>
+
+  <div class="exp-summary" id="bizExpSummary"></div>
+
+  <div class="exp-col-bar">
+   <div class="exp-col-add">
+    <strong style="font-size:12px;color:#173b60">📊 بنود المصاريف:</strong>
+    <input id="newExpColName" placeholder="اكتب اسم بند جديد (مثال: مرتبات، بنزين...)" onkeydown="if(event.key==='Enter'){event.preventDefault();addExpenseColumn();}">
+    <button type="button" class="good" onclick="addExpenseColumn()">➕ إضافة بند</button>
+   </div>
+   <span id="bizExpMsg" class="status" style="margin:0"></span>
+  </div>
+
+  <div class="exp-year-bar" id="expYearPills"></div>
+  <div class="exp-month-pills" id="expMonthPills"></div>
+
+  <div class="exp-payer-strip" id="expPayerSummary"></div>
+
+  <div class="exp-filters">
+   <div class="field"><label>Filter by Month</label><select id="bizExpFilterMonth" onchange="renderCompanyDashboard()"><option value="">All Months</option></select></div>
+   <div class="field"><label>الدفع</label><select id="bizExpFilterPayer" onchange="renderCompanyDashboard()"><option value="">الكل</option><option value="EAGLE">EAGLE</option><option value="HEAVY">HEAVY</option></select></div>
+   <div class="field"><label>Search (Category / Payer)</label><input id="bizExpSearch" placeholder="بحث في البند أو الدفع..." oninput="renderCompanyDashboard()"></div>
+   <div class="field"><button type="button" style="width:100%" onclick="resetBizExpFilters()">عرض الكل</button></div>
+  </div>
+
+  <div class="exp-sheet-wrap">
+   <table class="exp-sheet" id="expSheetTable">
+    <thead id="expSheetHead"></thead>
+    <tbody id="expSheetBody"></tbody>
+    <tfoot id="expSheetFoot"></tfoot>
+   </table>
+  </div>
+  <div class="actions" style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+   <button type="button" id="expAddMonthBtn" style="background:#173b60;border-color:#102a45;padding:9px 18px;font-size:13px" onclick="openNewExpenseMonth()">➕ إضافة شهر جديد</button>
+   <button type="button" class="good hidden" id="expSheetSaveBtn" style="padding:9px 20px;font-size:13px" onclick="addExpenseSheetRow()">💾 حفظ</button>
+   <button type="button" class="gold hidden" id="expSheetCancelBtn" onclick="cancelEditExpenseRow()">إلغاء</button>
+  </div>
+ </div>
+ <div class="panel">
+  <div class="exp-analytics-grid">
+   <div class="chart-card" style="border:0;box-shadow:none;padding:0">
+    <h3>Expenses by Category</h3>
+    <div class="chart-sub">EGP • توزيع المصروفات حسب البند</div>
+    <div id="chartExpenses" class="chart-area"></div>
+   </div>
+   <div>
+    <h3 style="margin:0 0 4px;font-size:15px;color:#173b60">Category Breakdown</h3>
+    <p class="note" style="margin:0 0 12px">نسبة كل بند من إجمالي المصروفات الظاهرة</p>
+    <div id="expCatBreakdown"></div>
+   </div>
+  </div>
+ </div>
 </section>
 
 <section id="invoices" class="hidden">
@@ -1172,7 +1315,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 function populateEquipmentMonthOptions(){const el=document.getElementById('month');if(!el)return;const current=new Date();const currentValue=current.getFullYear()+'-'+String(current.getMonth()+1).padStart(2,'0');const values=new Set();for(let y=current.getFullYear()-2;y<=current.getFullYear()+1;y++){for(let m=1;m<=12;m++)values.add(y+'-'+String(m).padStart(2,'0'));}machines.forEach(d=>{if(/^\d{4}-\d{2}$/.test(String(d.month||'')))values.add(d.month);});const sorted=[...values].sort((a,b)=>b.localeCompare(a));el.innerHTML=sorted.map(v=>{const [y,m]=v.split('-');const label=new Date(Number(y),Number(m)-1,1).toLocaleDateString('en-US',{month:'long',year:'numeric'});return `<option value="${v}">${label}</option>`;}).join('');el.value=sorted.includes(currentValue)?currentValue:(sorted[0]||'');}
 function calc(d){let profit=n(d.sell)-n(d.buy),tax=profit*(d.type==='Eagle'?.40:.20),net=profit-tax;return {...d,buy:n(d.buy),sell:n(d.sell),profit,tax,net,revenue:profit,comp:net*.30,eag:net*.35,hea:net*.35};}
 function persistMachines(){machines=machines.map(calc);localStorage.setItem(MACHINE_KEY,JSON.stringify(machines));scheduleFirebasePush();}
-window.switchPage=function(which){['dashboard','machines','egypt','invoices','equipment','finance','trade','shipping','profitability'].forEach(id=>{const page=document.getElementById(id);if(page)page.classList.toggle('hidden',id!==which);const nav=document.getElementById('nav'+id.charAt(0).toUpperCase()+id.slice(1));if(nav)nav.classList.toggle('active',id===which);});if(which==='dashboard'){renderCompanyDashboard();renderBackupModuleCounts();renderInvoicesSection();}if(['equipment','finance','trade','shipping','profitability'].includes(which))renderERP();if(which==='profitability')renderMachineProfitability();if(which==='invoices')renderInvoicesSection();window.scrollTo({top:0,behavior:'smooth'});};
+window.switchPage=function(which){['dashboard','machines','egypt','expenses','invoices','equipment','finance','trade','shipping','profitability'].forEach(id=>{const page=document.getElementById(id);if(page)page.classList.toggle('hidden',id!==which);const nav=document.getElementById('nav'+id.charAt(0).toUpperCase()+id.slice(1));if(nav)nav.classList.toggle('active',id===which);});if(which==='dashboard'){renderCompanyDashboard();renderBackupModuleCounts();renderInvoicesSection();}if(which==='expenses'){renderCompanyDashboard();}if(['equipment','finance','trade','shipping','profitability'].includes(which))renderERP();if(which==='profitability')renderMachineProfitability();if(which==='invoices')renderInvoicesSection();window.scrollTo({top:0,behavior:'smooth'});};
 let ehFilterInitialized=false;
 function saveMachine(){
  const mEl=document.getElementById('month'),nEl=document.getElementById('name'),tEl=document.getElementById('type'),bEl=document.getElementById('buy'),sEl=document.getElementById('sell'),stEl=document.getElementById('machineStatus'),msgEl=document.getElementById('machineMsg');
@@ -1223,7 +1366,7 @@ function wireEgyptDatePickers(){['eDate','mDate'].forEach(id=>{const el=document
 function addEgyptDeposit(){let date=eDate.value,flowType=document.getElementById('eFlowType')?.value||'Capital Deposit',partner=ePartner.value,usd=val('eUsd'),rate=val('eRate'),note=(eNote.value||'').trim();if(!date||!partner||usd<=0||rate<=0){alert('Select a partner and enter the date, amount (USD), and actual exchange rate.');return;}const isOut=flowType==='Capital Withdrawal';let record={id:editingEgyptIndex>=0?(egypt[editingEgyptIndex].id||Date.now()+Math.random()):Date.now()+Math.random(),date,type:flowType,partner,machine:'-',note,inUSD:isOut?0:usd,outUSD:isOut?usd:0,rate,egp:usd*rate};if(editingEgyptIndex>=0)egypt[editingEgyptIndex]=record;else egypt.push(record);editingEgyptIndex=-1;saveEgypt();egyptMsg.textContent=isOut?'تم تسجيل خصم الدفعة من الكابيتال بنجاح.':'تم تسجيل إيداع رأس المال بنجاح.';document.getElementById('eFlowType').value='Capital Deposit';ePartner.value='';eUsd.value='';eRate.value='';eEgp.value='';eNote.value='';renderEgypt();}
 function addEgyptMachine(){let date=mDate.value,name=mName.value.trim();if(!date||!name){alert('Enter the transaction date and equipment name.');return;}let costs=EG_COSTS.map((_,i)=>({usd:val('costUsd'+i),rate:val('costFx'+i),egp:val('costEgp'+i)}));let other={desc:otherDesc.value.trim(),usd:val('otherUsd'),rate:val('otherRate'),egp:val('otherEgp')};let total=costs.reduce((s,x)=>s+x.usd,0)+other.usd;let saleEGP=val('saleEgp'),saleRate=val('saleRate');if(total<=0&&saleEGP<=0){alert('Enter at least one equipment cost or a selling amount.');return;}if(costs.some(x=>x.usd>0&&x.rate<=0)||other.usd>0&&other.rate<=0||saleEGP>0&&saleRate<=0){alert('Enter the actual exchange rate for each amount.');return;}let saleUSD=saleEGP&&saleRate?saleEGP/saleRate:0;let record={id:editingEgyptIndex>=0?(egypt[editingEgyptIndex].id||Date.now()+Math.random()):Date.now()+Math.random(),date,type:'Machine Operation',machine:name,note:mNote.value.trim(),status:(saleEGP>0?'Sold':egMachineStatus.value),costs,other,saleEGP,saleRate,inUSD:saleUSD,outUSD:total,rate:saleRate||costs.find(x=>x.usd)?.rate||other.rate||0,egp:costs.reduce((s,x)=>s+x.egp,0)+other.egp,landedEGP:costs.reduce((s,x)=>s+x.egp,0)+other.egp};if(editingEgyptIndex>=0)egypt[editingEgyptIndex]=record;else egypt.push(record);editingEgyptIndex=-1;saveEgypt();mName.value='';mNote.value='';EG_COSTS.forEach((_,i)=>{document.getElementById('costUsd'+i).value='';document.getElementById('costFx'+i).value='';document.getElementById('costEgp'+i).value='';});otherDesc.value='';otherUsd.value='';otherRate.value='';otherEgp.value='';saleEgp.value='';saleRate.value='';saleUsd.value='';calcEgyptForm();renderEgypt();egyptMsg.textContent='تم تسجيل معاملة Equipment.';}
 function saveEgypt(){localStorage.setItem(EGYPT_KEY,JSON.stringify(egypt));scheduleFirebasePush();}
-function deleteEgypt(i){if(confirm('Delete this transaction from Egypt Operations?')){egypt.splice(i,1);if(editingEgyptIndex===i)editingEgyptIndex=-1;else if(editingEgyptIndex>i)editingEgyptIndex--;saveEgypt();renderEgypt();}}
+function deleteEgypt(i){if(confirm('Delete this transaction from Egypt?')){egypt.splice(i,1);if(editingEgyptIndex===i)editingEgyptIndex=-1;else if(editingEgyptIndex>i)editingEgyptIndex--;saveEgypt();renderEgypt();}}
 function deleteSelectedCapitalDeposits(){const ids=[...document.querySelectorAll('.capital-select-row:checked')].map(el=>el.value);if(!ids.length){alert('Select one or more capital contributions to delete.');return;}const chosen=egypt.filter(d=>(d.type==='Capital Deposit'||d.type==='Capital Withdrawal')&&ids.includes(String(d.id)));if(!chosen.length)return;if(confirm('Delete '+chosen.length+' selected capital contribution(s)? This cannot be undone.')){const chosenIds=new Set(chosen.map(d=>String(d.id)));egypt=egypt.filter(d=>!((d.type==='Capital Deposit'||d.type==='Capital Withdrawal')&&chosenIds.has(String(d.id))));editingEgyptIndex=-1;saveEgypt();renderEgypt();egyptMsg.textContent=chosen.length+' selected contribution(s) deleted.';}}
 function deleteEgyptMachineByName(machineName){const label=String(machineName||'').trim();if(!label)return;const count=egypt.filter(d=>d.type==='Machine Operation'&&String(d.machine||'').trim()===label).length;if(!count)return;if(confirm('Delete equipment "'+label+'" and all '+count+' related cost/sale record(s)? This cannot be undone.')){egypt=egypt.filter(d=>!(d.type==='Machine Operation'&&String(d.machine||'').trim()===label));editingEgyptIndex=-1;saveEgypt();renderEgypt();egyptMsg.textContent='Equipment and all its related records were deleted.';}}
 function editEgypt(i){let d=egypt[i];editingEgyptIndex=i;if(d.type==='Capital Deposit'||d.type==='Capital Withdrawal'){eDate.value=normalizeEgyptDateForInput(d.date);if(document.getElementById('eFlowType'))document.getElementById('eFlowType').value=d.type;ePartner.value=d.partner||'';eUsd.value=d.type==='Capital Withdrawal'?d.outUSD:d.inUSD;eRate.value=d.rate;eEgp.value=d.egp;eNote.value=d.note||'';}else{mDate.value=normalizeEgyptDateForInput(d.date);mName.value=d.machine;mNote.value=d.note||'';egMachineStatus.value=d.status|| (n(d.saleEGP)>0?'Sold':'Purchased');(d.costs||[]).forEach((x,j)=>{document.getElementById('costUsd'+j).value=x.usd||'';document.getElementById('costFx'+j).value=x.rate||'';document.getElementById('costEgp'+j).value=x.egp||'';});otherDesc.value=d.other?.desc||'';otherUsd.value=d.other?.usd||'';otherRate.value=d.other?.rate||'';otherEgp.value=d.other?.egp||'';saleEgp.value=d.saleEGP||'';saleRate.value=d.saleRate||'';calcEgyptForm();}egyptMsg.textContent='You are editing an existing transaction. Save your changes to apply them; the original record remains unchanged until saved.';const target=document.getElementById((d.type==='Capital Deposit'||d.type==='Capital Withdrawal')?'eDate':'egyptMachineEntry');if(target)target.scrollIntoView({behavior:'smooth',block:'start'}); }
@@ -1245,6 +1388,12 @@ function exportEgyptExcel(){let rows=[['Date','Partner','Description','Machine',
 function updateEgyptEgp(){eEgp.value=val('eUsd')*val('eRate')?(val('eUsd')*val('eRate')).toFixed(2):'';}
 eUsd.addEventListener('input',updateEgyptEgp);eRate.addEventListener('input',updateEgyptEgp);otherUsd.addEventListener('input',calcEgyptForm);otherRate.addEventListener('input',calcEgyptForm);saleEgp.addEventListener('input',calcEgyptForm);saleRate.addEventListener('input',calcEgyptForm);
 const BIZ_EXP_KEY='ehm_v1_business_expenses';
+const EXP_COLS_KEY='ehm_v1_expense_columns';
+const EXP_YEARS_KEY='ehm_v1_expense_years';
+let expenseYears=safeParseStorage(EXP_YEARS_KEY,['2026','2027']);if(!Array.isArray(expenseYears)||!expenseYears.length)expenseYears=['2026','2027'];
+let activeExpYear='';
+const DEFAULT_EXP_COLS=['الايجار','مرتبات وعمولات','المياه','الكهرباء','الغاز','الانترنت والتليفون','كمبيوتر وطابعات','مكاتب وكراسى','اكراميات','بوفيه','ادوات نظافه','صيانه'];
+let expenseColumns=safeParseStorage(EXP_COLS_KEY,DEFAULT_EXP_COLS);if(!Array.isArray(expenseColumns)||!expenseColumns.length)expenseColumns=[...DEFAULT_EXP_COLS];
 let businessExpenses=safeParseStorage(BIZ_EXP_KEY,[]);if(!Array.isArray(businessExpenses))businessExpenses=[];
 
 const ERP_KEYS={equipment:'ehm_erp_equipment_v1',finance:'ehm_erp_finance_v1',trade:'ehm_erp_trade_v1',shipping:'ehm_erp_shipping_v1',equipmentEvents:'ehm_erp_equipment_events_v1',equipmentCash:'ehm_erp_equipment_cash_v1'};
@@ -1354,62 +1503,291 @@ function exportEquipmentJourney(){
 }
 let editingBizExp=-1;
 function saveBusinessExpenses(){localStorage.setItem(BIZ_EXP_KEY,JSON.stringify(businessExpenses));scheduleFirebasePush();}
-function addBusinessExpense(){
- const dateEl=document.getElementById('bizExpDate');
- const categoryEl=document.getElementById('bizExpCategory');
- const descEl=document.getElementById('bizExpDesc');
- const amountEl=document.getElementById('bizExpAmount');
- const msgEl=document.getElementById('bizExpMsg');
- const date=(dateEl?.value||'').trim();
- const desc=(descEl?.value||'').trim();
- const amount=Number(amountEl?.value);
- if(!date){alert('Please enter the expense date.');dateEl?.focus();return;}
- if(!Number.isFinite(amount)||amount<=0){alert('Please enter a valid amount greater than zero in EGP.');amountEl?.focus();return;}
- if(editingBizExp>=0){
-  const prev=businessExpenses[editingBizExp]||{};
-  businessExpenses[editingBizExp]={...prev,id:prev.id||Date.now()+Math.random(),date,category:categoryEl?.value||'Other',desc,amount,currency:prev.currency||'EGP'};
-  editingBizExp=-1;
-  if(msgEl)msgEl.textContent='تم تعديل المصروف بنجاح.';
- }else{
-  businessExpenses.push({id:Date.now()+Math.random(),date,category:categoryEl?.value||'Other',desc,amount,currency:'EGP'});
-  if(msgEl)msgEl.textContent='تم تسجيل المصروف بنجاح (EGP).';
- }
- saveBusinessExpenses();
- resetBizExpForm();
+const LEGACY_EXP_CAT_MAP={'Rent':'الايجار','Salaries & Wages':'مرتبات وعمولات','Internet & Telecommunications':'الانترنت والتليفون'};
+function normalizeLegacyExpenseCategories(){
+ let changed=false;
+ businessExpenses.forEach(d=>{
+  if(d&&d.category&&LEGACY_EXP_CAT_MAP[d.category]){d.category=LEGACY_EXP_CAT_MAP[d.category];changed=true;}
+ });
+ const cleanedCols=expenseColumns.filter(c=>!LEGACY_EXP_CAT_MAP[c]);
+ if(cleanedCols.length!==expenseColumns.length){expenseColumns=cleanedCols.length?cleanedCols:[...DEFAULT_EXP_COLS];localStorage.setItem(EXP_COLS_KEY,JSON.stringify(expenseColumns));}
+ if(changed)localStorage.setItem(BIZ_EXP_KEY,JSON.stringify(businessExpenses));
+}
+function saveExpenseColumns(){localStorage.setItem(EXP_COLS_KEY,JSON.stringify(expenseColumns));scheduleFirebasePush();}
+function getAllSheetColumns(){return [...expenseColumns];}
+function addExpenseColumn(){
+ const inp=document.getElementById('newExpColName');
+ const name=(inp?.value||'').trim();
+ if(!name){alert('اكتب اسم البند الجديد أولاً.');inp?.focus();return;}
+ if(getAllSheetColumns().includes(name)){alert('هذا البند موجود بالفعل في الجدول.');inp?.focus();return;}
+ expenseColumns.push(name);
+ saveExpenseColumns();
+ if(inp)inp.value='';
+ const msg=document.getElementById('bizExpMsg');if(msg)msg.textContent='تم إضافة البند: '+name;
  renderCompanyDashboard();
 }
-function resetBizExpForm(){
- document.getElementById('bizExpDesc').value='';
- document.getElementById('bizExpAmount').value='';
- const saveBtn=document.getElementById('saveBizExpBtn'),cancelBtn=document.getElementById('cancelBizExpBtn');
- if(saveBtn)saveBtn.textContent='＋ Record Expense';
- if(cancelBtn)cancelBtn.classList.add('hidden');
+function removeExpenseColumn(col){
+ const hasData=businessExpenses.some(d=>(d.category||'')===col&&n(d.amount)>0);
+ if(hasData){alert('لا يمكن حذف بند يحتوي على مبالغ مسجلة. امسح القيم من الجدول أولاً.');return;}
+ if(!confirm('حذف عمود البند "'+col+'" من الجدول؟'))return;
+ expenseColumns=expenseColumns.filter(c=>c!==col);
+ if(!expenseColumns.length)expenseColumns=[...DEFAULT_EXP_COLS];
+ saveExpenseColumns();
+ renderCompanyDashboard();
 }
-function editBusinessExpense(i){
- const d=businessExpenses[i];if(!d)return;
- editingBizExp=i;
- document.getElementById('bizExpDate').value=d.date||'';
- document.getElementById('bizExpCategory').value=d.category||'Other';
- document.getElementById('bizExpDesc').value=d.desc||'';
- document.getElementById('bizExpAmount').value=d.amount||'';
- const saveBtn=document.getElementById('saveBizExpBtn'),cancelBtn=document.getElementById('cancelBizExpBtn');
- if(saveBtn)saveBtn.textContent='Save Changes';
- if(cancelBtn)cancelBtn.classList.remove('hidden');
- document.getElementById('corporateExpensesPanel')?.scrollIntoView({behavior:'smooth',block:'start'});
+function getAllExpenseYears(){
+ const yrs=new Set(expenseYears.map(String));
+ businessExpenses.forEach(d=>{const y=String(d.date||'').slice(0,4);if(/^\d{4}$/.test(y))yrs.add(y);});
+ return [...yrs].sort();
 }
-function cancelEditBusinessExpense(){editingBizExp=-1;resetBizExpForm();}
-function deleteBusinessExpense(i){if(confirm('Delete this expense?')){businessExpenses.splice(i,1);if(editingBizExp===i)cancelEditBusinessExpense();else if(editingBizExp>i)editingBizExp--;saveBusinessExpenses();renderCompanyDashboard();}}
+function setExpYearFilter(y){
+ activeExpYear=(activeExpYear===y?'':y);
+ const fm=document.getElementById('bizExpFilterMonth');
+ if(fm&&fm.value&&activeExpYear&&!fm.value.startsWith(activeExpYear))fm.value='';
+ renderCompanyDashboard();
+}
+function addExpenseYear(){
+ const cur=getAllExpenseYears();
+ const suggested=String((Number(cur[cur.length-1]||2027))+1);
+ const inp=prompt('اكتب السنة الجديدة (مثال: '+suggested+'):',suggested);
+ if(!inp)return;
+ const y=inp.trim();
+ if(!/^\d{4}$/.test(y)){alert('اكتب السنة من 4 أرقام مثل 2028.');return;}
+ if(!expenseYears.includes(y)){expenseYears.push(y);expenseYears.sort();localStorage.setItem(EXP_YEARS_KEY,JSON.stringify(expenseYears));scheduleFirebasePush();}
+ activeExpYear=y;
+ renderCompanyDashboard();
+}
+function setBizExpMonthPill(m){
+ const el=document.getElementById('bizExpFilterMonth');
+ if(el)el.value=m;
+ renderCompanyDashboard();
+}
+function updateNewRowTotal(){
+ let sum=0;
+ document.querySelectorAll('#expSheetBody tr.exp-new-row input[data-new-col]').forEach(inp=>{sum+=n(inp.value);});
+ const el=document.getElementById('expNewRowTotal');
+ if(el)el.textContent='EGP '+money(sum);
+}
+let editingExpRowKey=null, showExpNewRow=false;
+function getNextExpenseMonthDate(curMonth){
+ const recorded=[...new Set(businessExpenses.map(d=>String(d.date||'').slice(0,7)).filter(m=>/^\d{4}-\d{2}$/.test(m)))].sort();
+ if(!recorded.length)return curMonth+'-01';
+ const last=recorded[recorded.length-1];
+ const [y,m]=last.split('-').map(Number);
+ const nextDt=new Date(y,m,1); // m is 1-based so Date(y, m, 1) is next month!
+ return nextDt.getFullYear()+'-'+String(nextDt.getMonth()+1).padStart(2,'0')+'-01';
+}
+function openNewExpenseMonth(){
+ editingExpRowKey=null;
+ showExpNewRow=true;
+ renderCompanyDashboard();
+ const nd=document.getElementById('expNewDate');if(nd){nd.scrollIntoView({behavior:'smooth',block:'center'});nd.focus();}
+}
+function onNewPayerModeChange(sel){
+ const cat=sel.getAttribute('data-new-payer');
+ const box=sel.closest('.exp-cell-box');
+ const numInp=box?.querySelector('input[data-new-col]');
+ const splitDiv=box?.querySelector('.exp-split-box');
+ const v=sel.value;
+ sel.className='exp-cell-payer'+(v==='EAGLE'?' is-eagle':(v==='HEAVY'?' is-heavy':(v==='BOTH'?' is-both':'')));
+ if(splitDiv&&numInp){
+  if(v==='BOTH'){
+   splitDiv.classList.remove('hidden');
+   numInp.readOnly=true;
+   const eInp=splitDiv.querySelector('[data-split="E"]'),hInp=splitDiv.querySelector('[data-split="H"]');
+   if(eInp&&hInp&&n(eInp.value)===0&&n(hInp.value)===0&&n(numInp.value)>0){eInp.value=n(numInp.value);}
+   syncNewSplitSum(box);
+  }else{
+   splitDiv.classList.add('hidden');
+   numInp.readOnly=false;
+  }
+ }
+}
+function syncNewSplitSum(box){
+ if(!box)return;
+ const numInp=box.querySelector('input[data-new-col]');
+ const eVal=n(box.querySelector('[data-split="E"]')?.value);
+ const hVal=n(box.querySelector('[data-split="H"]')?.value);
+ if(numInp)numInp.value=(eVal+hVal)>0?(eVal+hVal):'';
+ updateNewRowTotal();
+}
+function addExpenseSheetRow(){
+ const dateEl=document.getElementById('expNewDate');
+ const rawDate=(dateEl?.value||'').trim();
+ const note=(document.getElementById('expNewNote')?.value||'').trim();
+ const msgEl=document.getElementById('bizExpMsg');
+ if(!rawDate){alert('اختر التاريخ أولاً.');dateEl?.focus();return;}
+ const monthKey=rawDate.slice(0,7);
+ const date=monthKey+'-01';
+ const entries=[];
+ document.querySelectorAll('#expSheetBody tr.exp-new-row .exp-cell-box').forEach(box=>{
+  const inp=box.querySelector('input[data-new-col]');
+  const cat=inp?.getAttribute('data-new-col');
+  const pSel=box.querySelector('select[data-new-payer]');
+  const mode=(pSel?.value||'').trim();
+  if(!cat)return;
+  if(mode==='BOTH'){
+   const eAmt=n(box.querySelector('[data-split="E"]')?.value);
+   const hAmt=n(box.querySelector('[data-split="H"]')?.value);
+   if(eAmt>0)entries.push({cat,val:eAmt,paidBy:'EAGLE'});
+   if(hAmt>0)entries.push({cat,val:hAmt,paidBy:'HEAVY'});
+  }else{
+   const val=n(inp.value);
+   if(val>0)entries.push({cat,val,paidBy:mode});
+  }
+ });
+ if(!entries.length){alert('اكتب مبلغاً واحداً على الأقل في أي بند.');return;}
+ if(editingExpRowKey){
+  businessExpenses=businessExpenses.filter(d=>String(d.date||'').slice(0,7)!==editingExpRowKey);
+  editingExpRowKey=null;
+  entries.forEach(e=>{
+   businessExpenses.push({id:Date.now()+Math.random(),date,category:e.cat,paidBy:e.paidBy,desc:note,amount:e.val,currency:'EGP'});
+  });
+  if(msgEl)msgEl.textContent='تم تحديث صف الشهر ('+date+') بنجاح.';
+ }else{
+  const touchedCats=new Set(entries.map(e=>e.cat));
+  businessExpenses=businessExpenses.filter(d=>!(String(d.date||'').slice(0,7)===monthKey&&touchedCats.has(d.category||'Other')));
+  entries.forEach(e=>{
+   businessExpenses.push({id:Date.now()+Math.random(),date,category:e.cat,paidBy:e.paidBy,desc:note,amount:e.val,currency:'EGP'});
+  });
+  if(note){businessExpenses.forEach(d=>{if(String(d.date||'').slice(0,7)===monthKey)d.desc=note;});}
+  if(msgEl)msgEl.textContent='تم حفظ المعاملات في صف واحد لشهر '+monthKey+' ('+date+').';
+ }
+ const fmReset=document.getElementById('bizExpFilterMonth');if(fmReset&&fmReset.value&&fmReset.value!==monthKey)fmReset.value='';
+ showExpNewRow=false;
+ saveBusinessExpenses();
+ renderCompanyDashboard();
+}
+function editExpenseRow(monthKey){
+ const matches=businessExpenses.filter(d=>String(d.date||'').slice(0,7)===monthKey);
+ if(!matches.length)return;
+ editingExpRowKey=monthKey;
+ showExpNewRow=true;
+ renderCompanyDashboard();
+ const rowData=getSheetRows(matches)[0];
+ if(rowData){
+  const dEl=document.getElementById('expNewDate');if(dEl)dEl.value=monthKey;
+  const nEl=document.getElementById('expNewNote');if(nEl)nEl.value=rowData.desc||'';
+  document.querySelectorAll('#expSheetBody tr.exp-new-row .exp-cell-box').forEach(box=>{
+   const inp=box.querySelector('input[data-new-col]');
+   const pSel=box.querySelector('select[data-new-payer]');
+   const c=inp?.getAttribute('data-new-col');
+   const cell=rowData.items[c];
+   if(!cell||!pSel||!inp)return;
+   inp.value=cell.amount>0?cell.amount:'';
+   pSel.value=cell.paidBy||'';
+   if(cell.paidBy==='BOTH'){
+    const eInp=box.querySelector('[data-split="E"]'),hInp=box.querySelector('[data-split="H"]');
+    if(eInp)eInp.value=cell.eagleAmt>0?cell.eagleAmt:'';
+    if(hInp)hInp.value=cell.heavyAmt>0?cell.heavyAmt:'';
+   }
+   onNewPayerModeChange(pSel);
+  });
+  updateNewRowTotal();
+ }
+ document.getElementById('expSheetTable')?.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function cancelEditExpenseRow(){
+ editingExpRowKey=null;
+ showExpNewRow=false;
+ renderCompanyDashboard();
+}
+function getSheetRows(filtered){
+ const map=new Map();
+ filtered.forEach(d=>{
+  const mKey=String(d.date||'').slice(0,7)||'unknown';
+  if(!map.has(mKey))map.set(mKey,{key:mKey,date:(mKey.length===7?mKey+'-01':(d.date||'')),desc:d.desc||'',items:{},total:0});
+  const r=map.get(mKey);
+  if(!r.desc&&d.desc)r.desc=d.desc;
+  const c=d.category||'Other';
+  if(!r.items[c])r.items[c]={amount:0,eagleAmt:0,heavyAmt:0,otherAmt:0,paidBy:''};
+  const amt=n(d.amount);
+  r.items[c].amount+=amt;
+  if(d.paidBy==='EAGLE')r.items[c].eagleAmt+=amt;
+  else if(d.paidBy==='HEAVY')r.items[c].heavyAmt+=amt;
+  else r.items[c].otherAmt+=amt;
+  const it=r.items[c];
+  if(it.eagleAmt>0&&it.heavyAmt>0)it.paidBy='BOTH';
+  else if(it.eagleAmt>0)it.paidBy='EAGLE';
+  else if(it.heavyAmt>0)it.paidBy='HEAVY';
+  else it.paidBy=d.paidBy||'';
+  r.total+=amt;
+ });
+ return [...map.values()].sort((a,b)=>String(a.key||'').localeCompare(String(b.key||'')));
+}
+function updateExpenseCell(monthKey,colName,rawVal,rawPayer){
+ const matches=businessExpenses.filter(d=>String(d.date||'').slice(0,7)===monthKey);
+ const rowData=getSheetRows(matches)[0];
+ const prevCell=rowData?.items[colName]||{amount:0,eagleAmt:0,heavyAmt:0,paidBy:''};
+ const val=rawVal!==undefined?n(rawVal):prevCell.amount;
+ const mode=rawPayer!==undefined?String(rawPayer).trim():prevCell.paidBy;
+ const sample=matches[0]||{date:(monthKey.length===7?monthKey+'-01':new Date().toISOString().slice(0,10)),desc:''};
+ const dt=(monthKey.length===7?monthKey+'-01':sample.date);
+ businessExpenses=businessExpenses.filter(d=>!(String(d.date||'').slice(0,7)===monthKey&&(d.category||'Other')===colName));
+ if(mode==='BOTH'){
+  const eAmt=prevCell.eagleAmt>0?prevCell.eagleAmt:(prevCell.paidBy==='EAGLE'?prevCell.amount:val);
+  const hAmt=prevCell.heavyAmt>0?prevCell.heavyAmt:(prevCell.paidBy==='HEAVY'?prevCell.amount:0);
+  if(eAmt>0)businessExpenses.push({id:Date.now()+Math.random(),date:dt,category:colName,paidBy:'EAGLE',desc:sample.desc||'',amount:eAmt,currency:'EGP'});
+  if(hAmt>0)businessExpenses.push({id:Date.now()+Math.random(),date:dt,category:colName,paidBy:'HEAVY',desc:sample.desc||'',amount:hAmt,currency:'EGP'});
+  if(eAmt===0&&hAmt===0&&val>0)businessExpenses.push({id:Date.now()+Math.random(),date:dt,category:colName,paidBy:'EAGLE',desc:sample.desc||'',amount:val,currency:'EGP'});
+ }else if(val>0){
+  businessExpenses.push({id:Date.now()+Math.random(),date:dt,category:colName,paidBy:mode,desc:sample.desc||'',amount:val,currency:'EGP'});
+ }
+ saveBusinessExpenses();
+ renderCompanyDashboard();
+}
+function updateExpenseSplitCell(monthKey,colName,eRaw,hRaw){
+ const matches=businessExpenses.filter(d=>String(d.date||'').slice(0,7)===monthKey);
+ const sample=matches[0]||{date:(monthKey.length===7?monthKey+'-01':new Date().toISOString().slice(0,10)),desc:''};
+ const dt=(monthKey.length===7?monthKey+'-01':sample.date);
+ const eAmt=n(eRaw),hAmt=n(hRaw);
+ businessExpenses=businessExpenses.filter(d=>!(String(d.date||'').slice(0,7)===monthKey&&(d.category||'Other')===colName));
+ if(eAmt>0)businessExpenses.push({id:Date.now()+Math.random(),date:dt,category:colName,paidBy:'EAGLE',desc:sample.desc||'',amount:eAmt,currency:'EGP'});
+ if(hAmt>0)businessExpenses.push({id:Date.now()+Math.random(),date:dt,category:colName,paidBy:'HEAVY',desc:sample.desc||'',amount:hAmt,currency:'EGP'});
+ saveBusinessExpenses();
+ renderCompanyDashboard();
+}
+function updateExpenseRowMeta(monthKey,field,val){
+ businessExpenses.forEach(d=>{
+  if(String(d.date||'').slice(0,7)===monthKey){
+   if(field==='date'&&val)d.date=val.slice(0,7)+'-01';
+   else d[field]=val;
+  }
+ });
+ saveBusinessExpenses();
+ renderCompanyDashboard();
+}
+function deleteExpenseRow(monthKey){
+ if(!confirm('حذف مصروفات شهر '+monthKey+' بالكامل؟'))return;
+ businessExpenses=businessExpenses.filter(d=>String(d.date||'').slice(0,7)!==monthKey);
+ saveBusinessExpenses();
+ renderCompanyDashboard();
+}
 function resetBizExpFilters(){
- const m=document.getElementById('bizExpFilterMonth'),c=document.getElementById('bizExpFilterCat'),s=document.getElementById('bizExpSearch');
- if(m)m.value='';if(c)c.value='';if(s)s.value='';
+ activeExpYear='';const m=document.getElementById('bizExpFilterMonth'),p=document.getElementById('bizExpFilterPayer'),s=document.getElementById('bizExpSearch');
+ if(m)m.value='';if(p)p.value='';if(s)s.value='';
  renderCompanyDashboard();
 }
 function exportExpensesCSV(){
- const rows=[['Date','Category','Description','Amount','Currency'],...businessExpenses.slice().sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))).map(d=>[d.date,d.category,d.desc,d.amount,d.currency||'USD'])];
+ const cols=getAllSheetColumns();
+ const fMonth=document.getElementById('bizExpFilterMonth')?.value||'';
+ const fPayer=document.getElementById('bizExpFilterPayer')?.value||'';
+ const fQuery=(document.getElementById('bizExpSearch')?.value||'').trim().toLowerCase();
+ const filtered=businessExpenses.filter(d=>(!fMonth||String(d.date||'').slice(0,7)===fMonth)&&(!fPayer||(d.paidBy||'').trim()===fPayer)&&(!fQuery||(d.desc||'').toLowerCase().includes(fQuery)||(d.paidBy||'').toLowerCase().includes(fQuery)||(d.category||'').toLowerCase().includes(fQuery)));
+ const sRows=getSheetRows(filtered);
+ const header=['Date',...cols,'Row Total (EGP)'];
+ const dataRows=sRows.map(r=>[r.date,...cols.map(c=>(r.items[c]?.amount||0)),r.total]);
+ const colTotals=cols.map(c=>sRows.reduce((s,r)=>s+(r.items[c]?.amount||0),0));
+ const grand=sRows.reduce((s,r)=>s+r.total,0);
+ if(sRows.length)dataRows.push(['TOTAL',...colTotals,grand]);
+ const rows=[header,...dataRows];
  const csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');
- download('EAGLE-HUNTER-EXPENSES.csv',csv,'text/csv;charset=utf-8;');
+ download('EAGLE-HUNTER-EXPENSES-SHEET.csv',csv,'text/csv;charset=utf-8;');
 }
-
+function calc(d){
+ let buy=n(d.buy),sell=n(d.sell),profit=sell-buy,tax=profit>0?profit*.1:0,net=profit-tax;
+ return {...d,buy,sell,profit,tax,net,comp:net*.3,eag:net*.35,hea:net*.35};
+}
 function chartEmpty(msg='No data available yet'){return `<div class="chart-empty">${msg}</div>`;}
 function chartEsc(x){return String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function barChart(data,series,unit=''){
@@ -1446,15 +1824,14 @@ function renderAnalytics(){
  put('chartEquipmentStatus',donutChart(Object.entries(statuses).map(([label,value])=>({label,value}))));
  const eg=egypt.reduce((a,x)=>({sales:a.sales+(x.type==='Machine Operation'?n(x.inUSD):0),cost:a.cost+(x.type==='Machine Operation'?n(x.outUSD):0)}),{sales:0,cost:0});
  put('chartEgypt',barChart([{label:'Egypt',sales:eg.sales,cost:eg.cost}],[{key:'sales',label:'Sales Proceeds',color:'#27834d'},{key:'cost',label:'Recorded Costs',color:'#d99b25'}],'$'));
- const exps={};businessExpenses.filter(x=>(x.currency||'USD')==='EGP').forEach(x=>{let k=x.category||'Uncategorized';exps[k]=(exps[k]||0)+n(x.amount);});
- const expData=Object.entries(exps).sort((a,b)=>b[1]-a[1]).slice(0,7).map(([label,value])=>({label:label.length>13?label.slice(0,12)+'…':label,value}));
+ const exps={};businessExpenses.filter(x=>(x.currency||'USD')==='EGP').forEach(x=>{let k=x.category||'Other';exps[k]=(exps[k]||0)+n(x.amount);});
+ const expData=Object.entries(exps).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([label,value])=>({label:label.length>13?label.slice(0,12)+'…':label,value}));
  put('chartExpenses',barChart(expData,[{key:'value',label:'Expenses (EGP)',color:'#d46b4c'}],'EGP '));
  const outstanding={USD:0,EGP:0};erp.trade.forEach(x=>{outstanding[x.currency]=(outstanding[x.currency]||0)+Math.max(0,n(x.total)-n(x.paid));});
  put('chartReceivables',barChart([{label:'USD',USD:outstanding.USD},{label:'EGP',EGP:outstanding.EGP}],[{key:'USD',label:'Open USD',color:'#28669b'},{key:'EGP',label:'Open EGP',color:'#d99b25'}]));
  const ship={};erp.shipping.forEach(x=>{let k=x.status||'Unspecified';ship[k]=(ship[k]||0)+1;});
  put('chartShipping',barChart(Object.entries(ship).map(([label,value])=>({label:label.length>12?label.slice(0,11)+'…':label,value})),[{key:'value',label:'Shipments',color:'#5d9ca6'}]));
 }
-
 function normMachineName(x){return String(x||'').trim().toLowerCase().replace(/\s+/g,' ');}
 function machineProfitNames(){let names=[];const add=x=>{if(x&&String(x).trim()&&!names.some(y=>normMachineName(y)===normMachineName(x)))names.push(String(x).trim());};machines.forEach(x=>add(x.name));erp.equipment.forEach(x=>{add(x.name);add(x.serial);});egypt.forEach(x=>{if(x.type==='Machine Operation')add(x.machine);});erp.trade.forEach(x=>add(x.machine));erp.shipping.forEach(x=>add(x.machine));return names.sort((a,b)=>a.localeCompare(b));}
 function renderMachineProfitability(){const sel=document.getElementById('profitMachine');if(!sel)return;const current=sel.value, names=machineProfitNames();sel.innerHTML='<option value="">Choose equipment…</option>'+names.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('');if(names.includes(current))sel.value=current;else if(current)sel.value=names.find(x=>normMachineName(x)===normMachineName(current))||'';const name=sel.value;const sum=document.getElementById('profitabilitySummary'),rows=document.getElementById('profitabilityRows'),chart=document.getElementById('profitabilityChart'),note=document.getElementById('profitabilityNote');if(!name){sum.innerHTML='<div class="metric"><small>Machine analysis</small><strong>Select a machine</strong></div>';rows.innerHTML='<tr><td colspan="4">Select a machine.</td></tr>';chart.innerHTML='<p class="note">Select a machine to display its cost distribution.</p>';note.textContent='';return;}
@@ -1474,7 +1851,6 @@ note.textContent=`Data source: ${source}. ${hasSale?'Sales are recorded.':'No sa
 function renderCompanyDashboard(){
 let eh=machines.map(calc),ehProfit=eh.reduce((s,d)=>s+n(d.net),0),ehSales=eh.reduce((s,d)=>s+n(d.sell),0),ehCount=eh.length,ehUnsold=eh.filter(d=>(d.status||(n(d.sell)>0?'Sold':'Purchased'))!=='Sold').length;
 let egyptCost=egypt.filter(d=>d.type==='Machine Operation').reduce((s,d)=>s+n(d.outUSD),0),egyptSales=egypt.filter(d=>d.type==='Machine Operation').reduce((s,d)=>s+n(d.inUSD),0),capital=egypt.reduce((s,d)=>s+n(d.inUSD)-n(d.outUSD),0),egUnsold=new Set(egypt.filter(d=>d.machine&&d.machine!=='-'&&!egypt.some(x=>x.machine===d.machine&&n(x.saleEGP)>0)).map(d=>d.machine)).size;
-let expensesEGP=businessExpenses.filter(d=>(d.currency||'USD')==='EGP').reduce((s,d)=>s+n(d.amount),0),legacyExpensesUSD=businessExpenses.filter(d=>(d.currency||'USD')==='USD').reduce((s,d)=>s+n(d.amount),0);
 companyDashboard.innerHTML=`
  <div class="dash-group eh">
   <div class="dash-group-head"><h3>🦅 Eagle &amp; Heavy</h3><span>USD</span></div>
@@ -1486,49 +1862,84 @@ companyDashboard.innerHTML=`
   </div>
  </div>
  <div class="dash-group eg">
-  <div class="dash-group-head"><h3>🇪🇬 Egypt Operations</h3><span>USD</span></div>
+  <div class="dash-group-head"><h3>🇪🇬 Egypt</h3><span>USD</span></div>
   <div class="dash-kpis">
    <div class="dash-kpi"><small>Working Capital</small><strong style="color:#175ea8">$${money(capital)}</strong></div>
    <div class="dash-kpi"><small>Unsold Machines</small><strong>${egUnsold}</strong></div>
    <div class="dash-kpi"><small>Equipment Costs</small><strong class="negative">$${money(egyptCost)}</strong></div>
    <div class="dash-kpi"><small>Sales Proceeds</small><strong class="positive">$${money(egyptSales)}</strong></div>
   </div>
- </div>
- <div class="dash-group corp">
-  <div class="dash-group-head"><h3>🏢 Corporate Expenses</h3><span>EGP</span></div>
-  <div class="dash-kpis">
-   <div class="dash-kpi full"><small>Total Expenses (EGP)</small><strong class="negative">EGP ${money(expensesEGP)}</strong></div>
-   <div class="dash-kpi"><small>Expense Entries</small><strong>${businessExpenses.length}</strong></div>
-   <div class="dash-kpi"><small>Legacy (USD)</small><strong>$${money(legacyExpensesUSD)}</strong></div>
-  </div>
  </div>`;
-const fmEl=document.getElementById('bizExpFilterMonth'),fcEl=document.getElementById('bizExpFilterCat'),fsEl=document.getElementById('bizExpSearch');
-if(fmEl){const selM=fmEl.value;const ms=[...new Set(businessExpenses.map(d=>String(d.date||'').slice(0,7)).filter(m=>/^\d{4}-\d{2}$/.test(m)))].sort((a,b)=>b.localeCompare(a));fmEl.innerHTML='<option value="">All Months</option>'+ms.map(m=>`<option value="${m}">${m}</option>`).join('');if(ms.includes(selM))fmEl.value=selM;}
-if(fcEl){const selC=fcEl.value;const cs=[...new Set(businessExpenses.map(d=>d.category||'Other'))].sort();fcEl.innerHTML='<option value="">All Categories</option>'+cs.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('');if(cs.includes(selC))fcEl.value=selC;}
-const fMonth=fmEl?.value||'',fCat=fcEl?.value||'',fQuery=(fsEl?.value||'').trim().toLowerCase();
-const filteredExp=businessExpenses.map((d,i)=>({...d,_i:i})).filter(d=>(!fMonth||String(d.date||'').slice(0,7)===fMonth)&&(!fCat||(d.category||'Other')===fCat)&&(!fQuery||(d.desc||'').toLowerCase().includes(fQuery)||(d.category||'').toLowerCase().includes(fQuery))).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
-const curMonth=(()=>{const dt=new Date();return dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0');})();
+
+const fmEl=document.getElementById('bizExpFilterMonth'),fpEl=document.getElementById('bizExpFilterPayer'),fsEl=document.getElementById('bizExpSearch');
+const ms=[...new Set(businessExpenses.map(d=>String(d.date||'').slice(0,7)).filter(m=>/^\d{4}-\d{2}$/.test(m)))].sort((a,b)=>b.localeCompare(a));
+if(fmEl){const selM=fmEl.value;fmEl.innerHTML='<option value="">All Months</option>'+ms.map(m=>`<option value="${m}">${m}</option>`).join('');if(ms.includes(selM))fmEl.value=selM;}
+const allPayers=[...new Set(['EAGLE','HEAVY',...businessExpenses.map(d=>(d.paidBy||'').trim()).filter(Boolean)])];
+if(fpEl){const selP=fpEl.value;fpEl.innerHTML='<option value="">الكل</option>'+allPayers.map(p=>`<option value="${esc(p)}">${esc(p)}</option>`).join('');if(allPayers.includes(selP))fpEl.value=selP;}
+const fMonth=fmEl?.value||'',fPayer=fpEl?.value||'',fQuery=(fsEl?.value||'').trim().toLowerCase();
+const yPillsEl=document.getElementById('expYearPills');
+const allYrs=getAllExpenseYears();
+if(yPillsEl){
+ yPillsEl.innerHTML=`<strong style="font-size:12px;color:#173b60">📅 السنة:</strong><button type="button" class="exp-year-pill${!activeExpYear?' active':''}" onclick="setExpYearFilter('')">كل السنين</button>`+allYrs.map(y=>`<button type="button" class="exp-year-pill${activeExpYear===y?' active':''}" onclick="setExpYearFilter('${y}')">${y}</button>`).join('')+`<button type="button" class="exp-preset-btn" onclick="addExpenseYear()">➕ إضافة سنة</button>`;
+}
+const pillsEl=document.getElementById('expMonthPills');
+const scopedMonths=activeExpYear?ms.filter(m=>m.startsWith(activeExpYear)):ms;
+if(pillsEl){pillsEl.innerHTML=[['','All Months'],...scopedMonths.slice(0,12).map(m=>[m,m])].map(([val,lbl])=>`<button type="button" class="exp-pill${fMonth===val?' active':''}" onclick="setBizExpMonthPill('${val}')">${esc(lbl)}</button>`).join('');}
+
+const monthScopedExp=businessExpenses.filter(d=>(!activeExpYear||String(d.date||'').slice(0,4)===activeExpYear)&&(!fMonth||String(d.date||'').slice(0,7)===fMonth));
+const payerTotals={};monthScopedExp.filter(d=>(d.currency||'USD')==='EGP').forEach(d=>{const p=(d.paidBy||'').trim()||'غير محدد';payerTotals[p]=(payerTotals[p]||0)+n(d.amount);});
+const payerEntries=Object.entries(payerTotals).sort((a,b)=>b[1]-a[1]);
+const pSumEl=document.getElementById('expPayerSummary');
+if(pSumEl){pSumEl.innerHTML=payerEntries.length?`<strong style="font-size:12px;color:#173b60">🤝 حسابات الدفع (${fMonth||'كل الشهور'}):</strong>`+payerEntries.map(([p,amt])=>{const isSel=(fPayer===p);const clickAttr=p==='غير محدد'?'':`onclick="setBizExpPayerFilter('${esc(p).replace(/'/g,"\'")}')"`;const tone=p==='EAGLE'?' eagle':(p==='HEAVY'?' heavy':'');return `<div class="exp-payer-chip${tone}${isSel?' active':''}" ${clickAttr}><span>${esc(p)}:</span><b>EGP ${money(amt)}</b></div>`;}).join(''):'';}
+
+const filteredExp=monthScopedExp.filter(d=>(!fPayer||(d.paidBy||'').trim()===fPayer)&&(!fQuery||(d.desc||'').toLowerCase().includes(fQuery)||(d.category||'').toLowerCase().includes(fQuery)||(d.paidBy||'').toLowerCase().includes(fQuery)));
+const dt=new Date(),todayStr=dt.toISOString().slice(0,10),curMonth=todayStr.slice(0,7);
+const prevDt=new Date(dt.getFullYear(),dt.getMonth()-1,1),prevMonth=prevDt.getFullYear()+'-'+String(prevDt.getMonth()+1).padStart(2,'0');
 const thisMonthEGP=businessExpenses.filter(d=>(d.currency||'USD')==='EGP'&&String(d.date||'').slice(0,7)===curMonth).reduce((s,d)=>s+n(d.amount),0);
+const prevMonthEGP=businessExpenses.filter(d=>(d.currency||'USD')==='EGP'&&String(d.date||'').slice(0,7)===prevMonth).reduce((s,d)=>s+n(d.amount),0);
+let deltaHtml='<span class="exp-delta flat">لا توجد بيانات للشهر السابق</span>';
+if(prevMonthEGP>0){const pct=((thisMonthEGP-prevMonthEGP)/prevMonthEGP)*100;deltaHtml=pct>=0?`<span class="exp-delta up">▲ +${pct.toFixed(1)}% عن ${prevMonth}</span>`:`<span class="exp-delta down">▼ ${pct.toFixed(1)}% عن ${prevMonth}</span>`;}
 const filteredEGP=filteredExp.filter(d=>(d.currency||'USD')==='EGP').reduce((s,d)=>s+n(d.amount),0);
-const catTotals={};filteredExp.filter(d=>(d.currency||'USD')==='EGP').forEach(d=>{const k=d.category||'Other';catTotals[k]=(catTotals[k]||0)+n(d.amount);});
-const topCat=Object.entries(catTotals).sort((a,b)=>b[1]-a[1])[0];
+const catTotals={},catCounts={};filteredExp.filter(d=>(d.currency||'USD')==='EGP').forEach(d=>{const k=d.category||'Other';catTotals[k]=(catTotals[k]||0)+n(d.amount);catCounts[k]=(catCounts[k]||0)+1;});
+const catEntries=Object.entries(catTotals).sort((a,b)=>b[1]-a[1]);
+const topCat=catEntries[0];
+
+const cols=getAllSheetColumns();
+const sRows=getSheetRows(filteredExp);
+
 const sumEl=document.getElementById('bizExpSummary');
-if(sumEl)sumEl.innerHTML=[['مصروفات الشهر الحالي (EGP)','EGP '+money(thisMonthEGP)],['إجمالي المصروفات المصفّاة','EGP '+money(filteredEGP)],['عدد البنود الظاهرة',filteredExp.length],['أعلى تصنيف',topCat?`${topCat[0]} (${money(topCat[1])})`:'—']].map(([k,v])=>`<div class="dash-kpi"><small>${esc(k)}</small><strong>${esc(v)}</strong></div>`).join('');
-bizExpenseRows.innerHTML=filteredExp.map(d=>{let cur=d.currency||'USD';return `<tr><td>${esc(d.date)}</td><td><span class="exp-cat-badge">${esc(d.category)}</span></td><td>${esc(d.desc)||'—'}</td><td class="money-out">${cur==='EGP'?'EGP ':'$'}${money(d.amount)}${cur==='USD'?' <small>(Legacy Record)</small>':''}</td><td class="machine-action-cell"><div class="machine-action-buttons"><button type="button" class="gold mini-edit" onclick="editBusinessExpense(${d._i})">Edit</button><button type="button" class="danger mini-delete equipment-delete-icon" title="Delete Expense" aria-label="Delete Expense" onclick="deleteBusinessExpense(${d._i})">×</button></div></td></tr>`;}).join('')||'<tr><td colspan="5">No matching expenses recorded.</td></tr>';
-const footEl=document.getElementById('bizExpenseFoot');
-if(footEl)footEl.innerHTML=filteredExp.length?`<tr><th colspan="3" style="text-align:right">TOTAL SHOWN (EGP)</th><th class="money-out">EGP ${money(filteredEGP)}</th><th>${filteredExp.length} item(s)</th></tr>`:'';
+if(sumEl){sumEl.innerHTML=`<div class="dash-kpi"><small>مصروفات الشهر الحالي (EGP)</small><strong>EGP ${money(thisMonthEGP)}</strong>${deltaHtml}</div>`+[['إجمالي الشيت الظاهر','EGP '+money(filteredEGP)],['عدد الصفوف / الأيام',sRows.length],['أعلى بند صرفاً',topCat?`${topCat[0]} (${money(topCat[1])})`:'—']].map(([k,v])=>`<div class="dash-kpi"><small>${esc(k)}</small><strong>${esc(v)}</strong></div>`).join('');}
+
+const addMonthBtn=document.getElementById('expAddMonthBtn'),saveSheetBtn=document.getElementById('expSheetSaveBtn'),cancelSheetBtn=document.getElementById('expSheetCancelBtn');
+const entryOpen=!!(showExpNewRow||editingExpRowKey);
+if(addMonthBtn)addMonthBtn.classList.toggle('hidden',entryOpen);
+if(saveSheetBtn){saveSheetBtn.classList.toggle('hidden',!entryOpen);saveSheetBtn.textContent=editingExpRowKey?'💾 حفظ التعديل':'💾 حفظ';}
+if(cancelSheetBtn){cancelSheetBtn.classList.toggle('hidden',!entryOpen);cancelSheetBtn.textContent=editingExpRowKey?'إلغاء التعديل':'إلغاء';}
+const headEl=document.getElementById('expSheetHead'),bodyEl=document.getElementById('expSheetBody'),footEl=document.getElementById('expSheetFoot');
+if(headEl){
+ headEl.innerHTML=`<tr><th class="sticky-col">التاريخ</th>${cols.map(c=>`<th>${esc(c)}<button type="button" class="exp-col-del" title="حذف البند" onclick="removeExpenseColumn('${esc(c).replace(/'/g,"\\'")}')">×</button></th>`).join('')}<th>إجمالي الصف</th><th>حذف</th></tr>`;
+}
+if(bodyEl){
+ const isEd=!!editingExpRowKey;
+ const newRow=`<tr class="exp-new-row${isEd?' is-editing':''}"><td class="sticky-col"><input id="expNewDate" class="cell-date" type="month" value="${isEd?(fMonth||curMonth):getNextExpenseMonthDate(curMonth).slice(0,7)}"></td>${cols.map(c=>`<td><div class="exp-cell-box"><input class="cell-num" type="number" min="0" step="any" placeholder="0" data-new-col="${esc(c)}" oninput="updateNewRowTotal()" onkeydown="if(event.key==='Enter'){event.preventDefault();addExpenseSheetRow();}"><select class="exp-cell-payer" data-new-payer="${esc(c)}" onchange="onNewPayerModeChange(this)"><option value="">الدفع: —</option><option value="EAGLE">EAGLE</option><option value="HEAVY">HEAVY</option><option value="BOTH">⚖️ مشترك</option></select><div class="exp-split-box hidden"><div class="exp-split-row"><span class="e-lbl">E</span><input type="number" min="0" step="any" placeholder="0" data-split="E" oninput="syncNewSplitSum(this.closest('.exp-cell-box'))"></div><div class="exp-split-row"><span class="h-lbl">H</span><input type="number" min="0" step="any" placeholder="0" data-split="H" oninput="syncNewSplitSum(this.closest('.exp-cell-box'))"></div></div></div></td>`).join('')}<td class="exp-row-total" id="expNewRowTotal">EGP 0</td><td>${isEd?'<button type="button" class="gold" style="padding:4px 7px;font-size:11px" onclick="cancelEditExpenseRow()">إلغاء</button>':'<button type="button" class="danger mini-delete equipment-delete-icon" title="مسح القيم" onclick="renderCompanyDashboard()">×</button>'}</td></tr>`;
+ const dataRows=sRows.map(r=>{
+  const rk=esc(r.key).replace(/'/g,"\\'");
+  return `<tr><td class="sticky-col"><input class="cell-date" type="month" value="${esc(r.key)}" onchange="updateExpenseRowMeta('${rk}','date',this.value)"></td>${cols.map(c=>{const cell=r.items[c]||{amount:0,eagleAmt:0,heavyAmt:0,paidBy:''};const v=cell.amount||0;const pb=cell.paidBy||'';const ec=esc(c).replace(/'/g,"\\'");const tdCls=pb==='EAGLE'?'cell-eagle':(pb==='HEAVY'?'cell-heavy':(pb==='BOTH'?'cell-both':''));const selCls='exp-cell-payer'+(pb==='EAGLE'?' is-eagle':(pb==='HEAVY'?' is-heavy':(pb==='BOTH'?' is-both':'')));const splitHtml=pb==='BOTH'?`<div class="exp-split-box"><div class="exp-split-row"><span class="e-lbl">E</span><input type="number" min="0" step="any" value="${cell.eagleAmt>0?cell.eagleAmt:''}" placeholder="0" onchange="updateExpenseSplitCell('${rk}','${ec}',this.value,${cell.heavyAmt||0})"></div><div class="exp-split-row"><span class="h-lbl">H</span><input type="number" min="0" step="any" value="${cell.heavyAmt>0?cell.heavyAmt:''}" placeholder="0" onchange="updateExpenseSplitCell('${rk}','${ec}',${cell.eagleAmt||0},this.value)"></div></div>`:'';return `<td class="${tdCls}"><div class="exp-cell-box"><input class="cell-num${v>0?' has-val':''}" type="number" min="0" step="any" value="${v>0?v:''}" placeholder="0" ${pb==='BOTH'?'readonly title="يُحسب تلقائياً من E + H"':`onchange="updateExpenseCell('${rk}','${ec}',this.value,undefined)"`}><select class="${selCls}" onchange="updateExpenseCell('${rk}','${ec}',undefined,this.value)"><option value=""${!pb?' selected':''}>الدفع: —</option><option value="EAGLE"${pb==='EAGLE'?' selected':''}>EAGLE</option><option value="HEAVY"${pb==='HEAVY'?' selected':''}>HEAVY</option><option value="BOTH"${pb==='BOTH'?' selected':''}>⚖️ مشترك</option></select>${splitHtml}</div></td>`;}).join('')}<td class="exp-row-total">EGP ${money(r.total)}</td><td><div class="exp-row-actions"><button type="button" class="gold mini-edit" title="تعديل الصف" onclick="editExpenseRow('${rk}')">Edit</button><button type="button" class="danger mini-delete equipment-delete-icon" title="حذف الصف" onclick="deleteExpenseRow('${rk}')">×</button></div></td></tr>`;
+ }).join('');
+ bodyEl.innerHTML=(dataRows||(entryOpen?'':`<tr><td colspan="${cols.length+3}" style="padding:16px;color:#64748b">لا توجد مصروفات مسجلة في هذه الفترة — اضغط على <b>➕ إضافة شهر جديد</b> بالأسفل لإدخال مصروفات الشهر.</td></tr>`))+(entryOpen?newRow:'');
+}
+if(footEl){
+ const colTotals=cols.map(c=>sRows.reduce((s,r)=>s+(r.items[c]?.amount||0),0));
+ const grand=sRows.reduce((s,r)=>s+r.total,0);
+ footEl.innerHTML=`<tr><th class="sticky-col">الإجمالي (${sRows.length})</th>${colTotals.map(t=>`<th>${t>0?'EGP '+money(t):'—'}</th>`).join('')}<th>EGP ${money(grand)}</th><th></th></tr>`;
+}
+const bdEl=document.getElementById('expCatBreakdown');
+if(bdEl){bdEl.innerHTML=catEntries.length&&filteredEGP>0?catEntries.map(([cat,amt])=>{const pct=(amt/filteredEGP*100);return `<div class="exp-cat-row"><div class="exp-cat-top"><span><b>${esc(cat)}</b> <small class="note">(${catCounts[cat]})</small></span><span><b>EGP ${money(amt)}</b> · ${pct.toFixed(1)}%</span></div><div class="exp-cat-bar"><div class="exp-cat-fill" style="width:${pct.toFixed(1)}%"></div></div></div>`;}).join(''):'<p class="note">لا توجد مصروفات مطابقة للعرض حالياً.</p>';}
 renderAnalytics();
 }
-function backupAll(){
- const createdAt=new Date().toISOString();
- const payload={app:'EAGLE HUNTER MACHINERY',schemaVersion:3,backupType:'FULL_PROGRAM_BACKUP',createdAt,accounting:{EagleHeavy:'USD',EgyptMachines:'USD ledger with EGP equivalents',CompanyExpenses:'EGP for new entries; legacy USD entries retained'},moduleCounts:{machines:machines.length,egypt:egypt.length,egyptMachines:new Set(egypt.filter(d=>d.type!=='Capital Deposit'&&d.machine&&d.machine!=='-').map(d=>String(d.machine).trim())).size,egyptCapitalContributions:egypt.filter(d=>d.type==='Capital Deposit').length,businessExpenses:businessExpenses.length,equipment:erp.equipment.length,finance:erp.finance.length,trade:erp.trade.length,shipping:erp.shipping.length,equipmentEvents:erp.equipmentEvents.length,equipmentCash:erp.equipmentCash.length},machines,egypt,businessExpenses,erp};
- download('EAGLE-HUNTER-FULL-BACKUP-'+createdAt.slice(0,10)+'.json',JSON.stringify(payload,null,2),'application/json');
- return payload;
-}
-function fullBackupFromDashboard(){const p=backupAll();const stamp=new Date(p.createdAt).toLocaleString();const total=Object.entries(p.moduleCounts).filter(([k])=>!['egyptMachines','egyptCapitalContributions'].includes(k)).reduce((a,[,b])=>a+b,0);const msg=`تم حفظ نسخة احتياطية كاملة: ${stamp} • إجمالي ${total} سجل.`;const status=document.getElementById('fullBackupStatus');if(status)status.textContent=msg;const gStatus=document.getElementById('globalBackupStatus');if(gStatus)gStatus.textContent=msg;}
 function renderBackupModuleCounts(){const el=document.getElementById('backupModuleCounts');if(!el)return;const egyptMachinesCount=new Set(egypt.filter(d=>d.type!=='Capital Deposit'&&d.machine&&d.machine!=='-').map(d=>String(d.machine).trim())).size;const egyptCapitalCount=egypt.filter(d=>d.type==='Capital Deposit').length;const items=[['Eagle & Heavy',machines.length],['Egypt Operations — Machines',egyptMachinesCount],['Egypt — Capital Contributions',egyptCapitalCount],['Egypt — Total Ledger Transactions',egypt.length],['Company Expenses',businessExpenses.length],['Equipment Files',erp.equipment.length],['Finance',erp.finance.length],['Purchases & Sales',erp.trade.length],['Shipping',erp.shipping.length],['Equipment History',erp.equipmentEvents.length],['Cash Movements',erp.equipmentCash.length]];el.innerHTML=items.map(([name,count])=>`<div class="metric"><small>${name}</small><strong>${count}</strong></div>`).join('');}
 
-function restoreAll(ev){let file=ev.target.files[0];if(!file)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);let isMachineArr=Array.isArray(d);let hasFull=!isMachineArr&&(Array.isArray(d.machines)||Array.isArray(d.egypt)||Array.isArray(d.businessExpenses)||(d.erp&&typeof d.erp==='object'));let hasLedger=!isMachineArr&&Array.isArray(d.ledger);if(!isMachineArr&&!hasFull&&!hasLedger)throw new Error('Unsupported backup');if(!confirm('سيتم تنزيل نسخة أمان تلقائية للبيانات الحالية قبل الاستيراد. هل تريد المتابعة؟'))return;backupAll();if(isMachineArr){machines=d;}else{if(Array.isArray(d.machines))machines=d.machines;if(Array.isArray(d.egypt))egypt=d.egypt;else if(hasLedger)egypt=d.ledger;if(Array.isArray(d.businessExpenses))businessExpenses=d.businessExpenses;if(d.erp&&typeof d.erp==='object'){Object.keys(ERP_KEYS).forEach(k=>{if(Array.isArray(d.erp[k]))erp[k]=d.erp[k];});saveERP();}}persistMachines();saveEgypt();saveBusinessExpenses();renderMachines();renderEgypt();renderERP();renderCompanyDashboard();renderBackupModuleCounts();if(typeof renderInvoicesSection==='function')renderInvoicesSection();const gStatus=document.getElementById('globalBackupStatus');if(gStatus)gStatus.textContent='تم استيراد البيانات وحفظها بنجاح ('+new Date().toLocaleString()+').';alert(isMachineArr?'تم استيراد سجل Eagle & Heavy مع الحفاظ على باقي الأقسام.':(hasLedger&&!hasFull?'تم استيراد سجل مصر مع الحفاظ على باقي الأقسام.':'تم استيراد وحفظ جميع بيانات البرنامج بنجاح.'));}catch(e){alert('ملف النسخة الاحتياطية غير صالح أو غير مدعوم.');}finally{ev.target.value='';}};r.readAsText(file);}
+function restoreAll(ev){let file=ev.target.files[0];if(!file)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);let isMachineArr=Array.isArray(d);let hasFull=!isMachineArr&&(Array.isArray(d.machines)||Array.isArray(d.egypt)||Array.isArray(d.businessExpenses)||(d.erp&&typeof d.erp==='object'));let hasLedger=!isMachineArr&&Array.isArray(d.ledger);if(!isMachineArr&&!hasFull&&!hasLedger)throw new Error('Unsupported backup');if(!confirm('سيتم تنزيل نسخة أمان تلقائية للبيانات الحالية قبل الاستيراد. هل تريد المتابعة؟'))return;backupAll();if(isMachineArr){machines=d;}else{if(Array.isArray(d.machines))machines=d.machines;if(Array.isArray(d.egypt))egypt=d.egypt;else if(hasLedger)egypt=d.ledger;if(Array.isArray(d.businessExpenses))businessExpenses=d.businessExpenses;if(d.erp&&typeof d.erp==='object'){Object.keys(ERP_KEYS).forEach(k=>{if(Array.isArray(d.erp[k]))erp[k]=d.erp[k];});saveERP();}}persistMachines();saveEgypt();saveBusinessExpenses();normalizeLegacyExpenseCategories();renderMachines();renderEgypt();renderERP();renderCompanyDashboard();renderBackupModuleCounts();if(typeof renderInvoicesSection==='function')renderInvoicesSection();const gStatus=document.getElementById('globalBackupStatus');if(gStatus)gStatus.textContent='تم استيراد البيانات وحفظها بنجاح ('+new Date().toLocaleString()+').';alert(isMachineArr?'تم استيراد سجل Eagle & Heavy مع الحفاظ على باقي الأقسام.':(hasLedger&&!hasFull?'تم استيراد سجل مصر مع الحفاظ على باقي الأقسام.':'تم استيراد وحفظ جميع بيانات البرنامج بنجاح.'));}catch(e){alert('ملف النسخة الاحتياطية غير صالح أو غير مدعوم.');}finally{ev.target.value='';}};r.readAsText(file);}
 function populateEgyptReportMonths(){const el=document.getElementById('egyptPdfMonth');if(!el)return;const months=new Set();const now=new Date();months.add(now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0'));(Array.isArray(egypt)?egypt:[]).forEach(d=>{const raw=String(d.date||'');let m=raw.match(/^(\d{4})-(\d{1,2})/);if(!m){const parsed=new Date(raw);if(!isNaN(parsed))months.add(parsed.getFullYear()+'-'+String(parsed.getMonth()+1).padStart(2,'0'));}else months.add(m[1]+'-'+String(m[2]).padStart(2,'0'));});const selected=el.value;const ordered=[...months].sort((a,b)=>b.localeCompare(a));el.innerHTML='<option value="ALL">All Months (كشف حساب شامل من البداية)</option>'+ordered.map(m=>{const [y,mo]=m.split('-');const label=new Date(Number(y),Number(mo)-1,1).toLocaleDateString('en-US',{month:'long',year:'numeric'});return `<option value="${m}">${label}</option>`;}).join('');if(selected==='ALL'||(selected&&months.has(selected)))el.value=selected;else el.value='ALL';syncEgyptReportMonth();}
 function syncEgyptReportMonth(){const el=document.getElementById('egyptPdfMonth');const target=document.getElementById('pdfReportMonth');if(el&&target&&/^\d{4}-\d{2}$/.test(el.value))target.value=el.value;}
 function exportEgyptStatementPDF(){const m=document.getElementById('egyptPdfMonth')?.value||'ALL';const partner=document.getElementById('egyptPdfPartner')?.value||'ALL';exportMonthlyPDF(m,'egypt',partner);}
@@ -1536,7 +1947,7 @@ function exportSectionPDF(section,monthInputId){const month=document.getElementB
 function exportMonthlyPDF(overrideMonth,overrideSection,overridePartner,overrideUnit){
  const m=overrideMonth||document.getElementById('pdfReportMonth').value,section=overrideSection||document.getElementById('pdfReportSection').value,partnerFilter=overridePartner||'ALL',unitFilter=overrideUnit||'ALL';
  if(!m){alert('Please select a reporting month first.');return;}
- const titleMap={all:'Company Monthly Report',machines:'Eagle & Heavy Monthly Report',egypt:'Egypt Machines Monthly Report',expenses:'Corporate Expenses Monthly Report'};
+ const titleMap={all:'Company Monthly Report',machines:'Eagle & Heavy Monthly Report',egypt:'Egypt Monthly Report',expenses:'Expenses Monthly Report'};
  const sections=[]; const fmt=v=>money(n(v));
  const table=(headers,rows)=>`<table><thead><tr>${headers.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${rows.length?rows.map(r=>`<tr>${r.map(x=>`<td>${esc(x)}</td>`).join('')}</tr>`).join(''):`<tr><td colspan="${headers.length}">No records for this month</td></tr>`}</tbody></table>`;
  if(section==='all'||section==='machines'){
@@ -1584,10 +1995,10 @@ function exportMonthlyPDF(overrideMonth,overrideSection,overridePartner,override
   if(soldRows.length)egHtml+=`<h3>3. Machine Sales &amp; Profit (${soldRows.length})</h3>`+table(['Date','Equipment','Sale Price (EGP)','FX Rate','Proceeds (USD)','Landed Cost (USD)','Profit / Loss (USD)'],soldRows);
   sections.push(egHtml);
  }
- if(section==='all'||section==='expenses'){
-  const a=businessExpenses.filter(d=>String(d.date||'').slice(0,7)===m),aEGP=a.filter(d=>(d.currency||'USD')==='EGP'),aUSD=a.filter(d=>(d.currency||'USD')==='USD'),totalEGP=aEGP.reduce((t,d)=>t+n(d.amount),0),totalUSD=aUSD.reduce((t,d)=>t+n(d.amount),0);
+ if(section==='expenses'){
+  const a=businessExpenses.filter(d=>m==='ALL'||String(d.date||'').slice(0,7)===m),aEGP=a.filter(d=>(d.currency||'USD')==='EGP'),aUSD=a.filter(d=>(d.currency||'USD')==='USD'),totalEGP=aEGP.reduce((t,d)=>t+n(d.amount),0),totalUSD=aUSD.reduce((t,d)=>t+n(d.amount),0);
   const rows=a.map(d=>[d.date,d.category,d.desc,`${(d.currency||'USD')==='EGP'?'EGP ':'$'}${fmt(d.amount)}`]);
-  sections.push(`<h2>Corporate Expenses</h2><div class="metrics"><b>Expense records: ${a.length}</b><b>Total EGP: ${fmt(totalEGP)}</b><b>Legacy USD: $${fmt(totalUSD)}</b></div>${table(['Date','Category','Description','Amount / Currency'],rows)}`);
+  sections.push(`<h2>Expenses</h2><div class="metrics"><b>Expense records: ${a.length}</b><b>Total EGP: ${fmt(totalEGP)}</b><b>Legacy USD: $${fmt(totalUSD)}</b></div>${table(['Date','Category','Description','Amount / Currency'],rows)}`);
  }
  const w=window.open('','_blank');if(!w){alert('Please allow pop-ups to generate the PDF report.');return;}
  const doc=`<!doctype html><html><head><meta charset="utf-8"><title>${titleMap[section]} - ${m}</title><style>body{font-family:Arial,sans-serif;color:#203247;margin:28px}h1{color:#173b60;margin-bottom:4px}h2{color:#173b60;margin:24px 0 10px;border-bottom:2px solid #dce5ee;padding-bottom:7px}h3{color:#274c6e;margin:16px 0 6px;font-size:13px}.sub{color:#65788a;margin-bottom:22px}.metrics{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0}.metrics b{background:#f0f4f8;border:1px solid #dce5ee;border-radius:6px;padding:9px;font-size:12px}table{width:100%;border-collapse:collapse;margin:10px 0 24px;font-size:10px}th,td{border:1px solid #ccd6df;padding:7px;text-align:center}th{background:#eaf0f5;color:#173b60}tr:nth-child(even){background:#fafcfe}.foot{margin-top:25px;color:#718096;font-size:10px}@page{size:landscape;margin:12mm}@media print{body{margin:0}}</style></head><body><h1>EAGLE HUNTER MACHINERY</h1><div class="sub">${titleMap[section]} — Period: ${m==='ALL'?'All Months (Cumulative Statement)':m}<br>Generated: ${new Date().toLocaleString()}</div>${sections.join('')}<div class="foot">Confidential Company Report • Generated by EAGLE HUNTER</div><script>window.onload=()=>setTimeout(()=>window.print(),300);<\/script></body></html>`;
@@ -1626,6 +2037,8 @@ function buildCloudPayload(){
   machines,
   egypt,
   businessExpenses,
+  expenseColumns,
+  expenseYears,
   invoices,
   erp
  };
@@ -1638,6 +2051,9 @@ function applyCloudPayload(d){
   if(Array.isArray(d.machines))machines=d.machines.map(calc);
   if(Array.isArray(d.egypt))egypt=d.egypt;
   if(Array.isArray(d.businessExpenses))businessExpenses=d.businessExpenses;
+  if(Array.isArray(d.expenseColumns)&&d.expenseColumns.length){expenseColumns=d.expenseColumns;localStorage.setItem(EXP_COLS_KEY,JSON.stringify(expenseColumns));}
+  if(Array.isArray(d.expenseYears)&&d.expenseYears.length){expenseYears=d.expenseYears;localStorage.setItem(EXP_YEARS_KEY,JSON.stringify(expenseYears));}
+  normalizeLegacyExpenseCategories();
   if(Array.isArray(d.invoices)){invoices=d.invoices;localStorage.setItem(INV_KEY,JSON.stringify(invoices));}
   if(d.erp&&typeof d.erp==='object'){
    Object.keys(ERP_KEYS).forEach(k=>{if(Array.isArray(d.erp[k]))erp[k]=d.erp[k];});
@@ -1996,7 +2412,7 @@ function openInvoicePrintWindow(inv){
  </body></html>`;
  w.document.open();w.document.write(doc);w.document.close();
 }
-populateEquipmentMonthOptions();buildEgyptCostGrid();wireEgyptDatePickers();document.getElementById('pdfReportMonth').value=new Date().toISOString().slice(0,7);const localReportMonth=(()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');})();['machinesPdfMonth','expensesPdfMonth'].forEach(id=>{const el=document.getElementById(id);if(el)el.value=localReportMonth;});populateEgyptReportMonths();syncEgyptReportMonth();eDate.value=new Date().toISOString().slice(0,10);mDate.value=new Date().toISOString().slice(0,10);bizExpDate.value=new Date().toISOString().slice(0,10);fbSuppressPush=true;persistMachines();fbSuppressPush=false;renderMachines();renderEgypt();renderERP();renderCompanyDashboard();renderBackupModuleCounts();if(typeof renderInvoicesSection==='function')renderInvoicesSection();
+populateEquipmentMonthOptions();buildEgyptCostGrid();wireEgyptDatePickers();document.getElementById('pdfReportMonth').value=new Date().toISOString().slice(0,7);const localReportMonth=(()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');})();['machinesPdfMonth','expensesPdfMonth'].forEach(id=>{const el=document.getElementById(id);if(el)el.value=localReportMonth;});populateEgyptReportMonths();syncEgyptReportMonth();eDate.value=new Date().toISOString().slice(0,10);mDate.value=new Date().toISOString().slice(0,10);if(document.getElementById('bizExpDate'))document.getElementById('bizExpDate').value=new Date().toISOString().slice(0,10);fbSuppressPush=true;persistMachines();fbSuppressPush=false;normalizeLegacyExpenseCategories();renderMachines();renderEgypt();renderERP();renderCompanyDashboard();renderBackupModuleCounts();if(typeof renderInvoicesSection==='function')renderInvoicesSection();
 
 
 // === App Password Lock ===
